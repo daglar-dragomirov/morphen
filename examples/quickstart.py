@@ -1,4 +1,4 @@
-"""TRIBES quickstart: wrap an (optimized) DSPy program, decide on labeled data, then answer.
+"""MORPHEN quickstart: wrap an (optimized) DSPy program, decide on labeled data, then answer.
 
 Run:  OPENROUTER_API_KEY=... python examples/quickstart.py
 Any LM that DSPy supports works; the model below is only an example.
@@ -7,9 +7,9 @@ import os
 
 import dspy
 
-from tribes import TRIBES
+from morphen import Morphen
 
-lm = dspy.LM(os.environ.get("PEACHTREES_MODEL", "openrouter/z-ai/glm-5.3-flash"), max_tokens=4096)
+lm = dspy.LM(os.environ.get("MORPHEN_MODEL", "openrouter/z-ai/glm-5.3-flash"), max_tokens=4096)
 dspy.configure(lm=lm)
 
 # 1. Your program. In practice: the program returned by dspy.GEPA / MIPROv2 / SIMBA .compile(...).
@@ -32,7 +32,7 @@ def metric(example, pred, trace=None):
 
 
 # 3. Wrap, decide once per task, use.
-pt = Tribes(program, mode="lite", examples=selection)
+pt = Morphen(program, mode="lite", examples=selection)
 pt.fit(selection, metric, num_threads=4)
 print({k: v for k, v in pt.report.items() if k != "items"})
 print(pt(question="What is 2**10 + 24?").answer)

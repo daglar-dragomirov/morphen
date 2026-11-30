@@ -1,8 +1,8 @@
-site_name: TRIBES
+site_name: MORPHEN
 site_description: Inference-time answer selection for optimized DSPy programs.
-site_url: https://daglar-dragomirov.github.io/tribes/
-repo_url: https://github.com/daglar-dragomirov/tribes
-repo_name: daglar-dragomirov/tribes
+site_url: https://daglar-dragomirov.github.io/morphen/
+repo_url: https://github.com/daglar-dragomirov/morphen
+repo_name: daglar-dragomirov/morphen
 edit_uri: edit/main/docs/
 copyright: MIT License · Daglar Dragomirov
 
@@ -47,9 +47,9 @@ extra_css:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/daglar-dragomirov/tribes
+      link: https://github.com/daglar-dragomirov/morphen
     - icon: fontawesome/brands/python
-      link: https://pypi.org/project/tribes/
+      link: https://pypi.org/project/morphen/
 
 markdown_extensions:
   - admonition

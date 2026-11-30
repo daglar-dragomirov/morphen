@@ -37,8 +37,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
       - run: pip install -e ".[test]"
-      - run: pytest --cov=tribes --cov-report=term-missing
-      - run: tribes info
+      - run: pytest --cov=morphen --cov-report=term-missing
+      - run: morphen info
   build:
     runs-on: ubuntu-latest
     steps:

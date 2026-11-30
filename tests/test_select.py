@@ -1,7 +1,7 @@
 import dspy
 import pytest
 
-from tribes import Tribes, non_inferior, paired_stats, pick, text_key
+from morphen import Morphen, non_inferior, paired_stats, pick, text_key
 
 
 def test_vote_majority_and_reviewer_default():
@@ -50,7 +50,7 @@ class _Fixed:
 
 def _pt(rigid, assembled, liquid, mode="full"):
     prog = dspy.Predict("question -> answer")
-    return Tribes(prog, mode=mode, forms={"rigid": _Fixed(rigid), "assembled": _Fixed(assembled),
+    return Morphen(prog, mode=mode, forms={"rigid": _Fixed(rigid), "assembled": _Fixed(assembled),
                                               "liquid": _Fixed(liquid)}, retries=0)
 
 
@@ -67,11 +67,11 @@ def test_fit_switches_layer_off_when_worse():
     pt = _pt("x", "y", "z").fit(data, metric, num_threads=2)
     assert pt.use_layer is False and pt.report["mean_gain"] == pytest.approx(-1.0)
     pt = _pt("y", "x", "z").fit(data, metric, num_threads=2)
-    assert pt.use_layer is True and pt.report["tribes_score"] == 1.0
+    assert pt.use_layer is True and pt.report["morphen_score"] == 1.0
 
 
 def test_named_switches():
-    from tribes import do_no_harm, non_inferiority, task_switch
+    from morphen import do_no_harm, non_inferiority, task_switch
     deltas = [(i, d) for i, d in enumerate([0.0] * 80 + [-1.0] * 10 + [1.0] * 6)]
     use, m, se = do_no_harm(deltas)
     assert use is (m + se >= 0)
@@ -82,7 +82,7 @@ def test_named_switches():
 
 
 def test_switch_power_matches_the_known_operating_point():
-    from tribes import switch_power
+    from morphen import switch_power
     # n = 100 binary differences (sd ~ 0.45): a layer truly 5 pp worse passes the 1.0 switch about 46 % of the time
     assert switch_power(-0.05, 0.45, 100) == pytest.approx(0.456, abs=0.01)
     assert switch_power(-0.05, 0.45, 300) < 0.2

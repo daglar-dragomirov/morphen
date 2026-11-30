@@ -1,9 +1,9 @@
 """The inputs of the item being processed, visible to per-item tools.
 
 ReAct tools are fixed when an agent is built, but many task tools depend on the item: the database of a text-to-SQL
-question, the public tests of a coding problem. TRIBES sets the current inputs for the duration of every form and
+question, the public tests of a coding problem. MORPHEN sets the current inputs for the duration of every form and
 verifier call; a tool reads them with :func:`current_inputs`. The value is a context variable, so it is correct under
-threads (TRIBES copies the context into its workers) and under asyncio.
+threads (MORPHEN copies the context into its workers) and under asyncio.
 """
 from __future__ import annotations
 
@@ -11,20 +11,20 @@ import contextvars
 from contextlib import contextmanager
 from typing import Any, Callable, Iterator, Mapping
 
-_CURRENT: contextvars.ContextVar[Mapping[str, Any] | None] = contextvars.ContextVar("tribes_inputs", default=None)
+_CURRENT: contextvars.ContextVar[Mapping[str, Any] | None] = contextvars.ContextVar("morphen_inputs", default=None)
 
 
 def current_inputs() -> Mapping[str, Any]:
-    """The inputs of the item whose forms are running now. Raises outside a TRIBES call."""
+    """The inputs of the item whose forms are running now. Raises outside a MORPHEN call."""
     v = _CURRENT.get()
     if v is None:
-        raise RuntimeError("no current item: per-item tools work only inside a TRIBES call (or item_context)")
+        raise RuntimeError("no current item: per-item tools work only inside a MORPHEN call (or item_context)")
     return v
 
 
 @contextmanager
 def item_context(inputs: Mapping[str, Any]) -> Iterator[None]:
-    """Make ``inputs`` the current item for the enclosed block (used by TRIBES; handy in tests)."""
+    """Make ``inputs`` the current item for the enclosed block (used by MORPHEN; handy in tests)."""
     token = _CURRENT.set(dict(inputs))
     try:
         yield

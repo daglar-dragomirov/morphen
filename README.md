@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daglar-dragomirov/tribes/main/assets/lockup-dark.png">
-    <img src="https://raw.githubusercontent.com/daglar-dragomirov/tribes/main/assets/lockup-light.png" alt="TRIBES" width="520">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/lockup-dark.png">
+    <img src="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/lockup-light.png" alt="MORPHEN" width="520">
   </picture>
 </p>
 
@@ -10,31 +10,34 @@ Inference-time answer selection for optimized DSPy programs
 </p>
 
 <p align="center">
-  <a href="https://daglar-dragomirov.github.io/tribes/"><b>Website</b></a> &nbsp;|&nbsp;
-  <a href="https://daglar-dragomirov.github.io/tribes/guides/quickstart/"><b>Quick Start</b></a> &nbsp;|&nbsp;
-  <a href="https://daglar-dragomirov.github.io/tribes/results/"><b>Results</b></a> &nbsp;|&nbsp;
+  <a href="https://daglar-dragomirov.github.io/morphen/"><b>Website</b></a> &nbsp;|&nbsp;
+  <a href="https://daglar-dragomirov.github.io/morphen/guides/quickstart/"><b>Quick Start</b></a> &nbsp;|&nbsp;
+  <a href="https://daglar-dragomirov.github.io/morphen/results/"><b>Results</b></a> &nbsp;|&nbsp;
   <a href="research/"><b>Research</b></a> &nbsp;|&nbsp;
-  <a href="https://pypi.org/project/tribes/"><b>PyPI</b></a>
+  <a href="https://pypi.org/project/morphen/"><b>PyPI</b></a>
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/tribes/"><img src="https://img.shields.io/pypi/v/tribes?logo=pypi&logoColor=white&label=pypi&labelColor=0A0A0B&color=A0000C" alt="PyPI"></a>
-  <a href="https://pypi.org/project/tribes/"><img src="https://img.shields.io/pypi/pyversions/tribes?logo=python&logoColor=white&labelColor=0A0A0B&color=A0000C" alt="Python"></a>
-  <a href="https://github.com/daglar-dragomirov/tribes/stargazers"><img src="https://img.shields.io/github/stars/daglar-dragomirov/tribes?logo=github&label=stars&labelColor=0A0A0B&color=A0000C" alt="Stars"></a>
+  <a href="https://pypi.org/project/morphen/"><img src="https://img.shields.io/pypi/v/morphen?logo=pypi&logoColor=white&label=pypi&labelColor=0A0A0B&color=A0000C" alt="PyPI"></a>
+  <a href="https://pypi.org/project/morphen/"><img src="https://img.shields.io/pypi/pyversions/morphen?logo=python&logoColor=white&labelColor=0A0A0B&color=A0000C" alt="Python"></a>
+  <a href="https://github.com/daglar-dragomirov/morphen/stargazers"><img src="https://img.shields.io/github/stars/daglar-dragomirov/morphen?logo=github&label=stars&labelColor=0A0A0B&color=A0000C" alt="Stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-A0000C?labelColor=0A0A0B" alt="License MIT"></a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/daglar-dragomirov/tribes/main/assets/hero.jpg" alt="Baseline, GEPA, GEPA + TRIBES" width="880">
+  <img src="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/hero.jpg" alt="Baseline, GEPA, GEPA + MORPHEN" width="880">
 </p>
 
 ---
 
-## What is TRIBES?
+## What is MORPHEN?
+
+*One program, many forms.* MORPHEN was called TRIBES up to 1.2 (PyPI `tribes`) and PeachTrees before 1.0; the old class
+names `Tribes` and `PeachTrees` still work as aliases of `Morphen`.
 
 A prompt optimizer such as GEPA, MIPROv2 or SIMBA turns your data into one fixed [DSPy](https://github.com/stanfordnlp/dspy)
 program. That program is good, but it is also brittle: it cannot look anything up, cannot run code to check itself, and
-every answer is a single sample. TRIBES does not touch the optimization. It wraps the finished program with a
+every answer is a single sample. MORPHEN does not touch the optimization. It wraps the finished program with a
 reviewer of its draft and an independent agent, picks one answer per input with a label-free rule, and switches itself
 off on any task where it is not at least as good as the program. The reviewer and the agent can think longer than the
 program (their own LM at a higher reasoning effort), which is where most of the gain comes from.
@@ -44,12 +47,12 @@ On fresh test items it takes GEPA from 70.9 % to **87.3 % accuracy**: **up to +4
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daglar-dragomirov/tribes/main/assets/chart-testc-gepa-dark.png">
-    <img src="https://raw.githubusercontent.com/daglar-dragomirov/tribes/main/assets/chart-testc-gepa-light.png" alt="TEST-C: GEPA (grey) and GEPA + TRIBES 1.2 (red) per benchmark" width="820">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/chart-testc-gepa-dark.png">
+    <img src="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/chart-testc-gepa-light.png" alt="TEST-C: GEPA (grey) and GEPA + MORPHEN 1.2 (red) per benchmark" width="820">
   </picture>
 </p>
 
-| | GEPA | **GEPA + TRIBES** | MIPROv2 | **MIPROv2 + TRIBES** | SIMBA | **SIMBA + TRIBES** |
+| | GEPA | **GEPA + MORPHEN** | MIPROv2 | **MIPROv2 + MORPHEN** | SIMBA | **SIMBA + MORPHEN** |
 |---|---|---|---|---|---|---|
 | accuracy, % | 70.9 | **87.3** | 71.0 | **85.5** | 73.0 | **85.1** |
 | gain | | **+16.4 pp** | | **+14.5 pp** | | **+12.1 pp** |
@@ -59,22 +62,22 @@ More charts, every benchmark and every test: [Results](#results).
 ## Install
 
 ```bash
-pip install tribes
+pip install morphen
 ```
 
 ## Quickstart
 
 ```python
 import dspy
-import tribes
-from tribes import Tribes
+import morphen
+from morphen import Morphen
 
 dspy.configure(lm=dspy.LM("openrouter/z-ai/glm-5.3-flash"))
 
 program = dspy.GEPA(metric=metric, ...).compile(student, trainset=train, valset=val)   # or MIPROv2, SIMBA, ...
 
-pt = Tribes(program, mode="full", examples=train,
-                task=tribes.tasks.math(),   # optional: how answers compare, checks, tools
+pt = Morphen(program, mode="full", examples=train,
+                task=morphen.tasks.math(),   # optional: how answers compare, checks, tools
                 verifier=True)                  # optional: settle contested items by a check
 pt.fit(train + val, metric)        # decides once whether the layer (and the verifier) helps this task
 print(pt.report["use_layer"], pt.report["mean_gain"])
@@ -82,14 +85,14 @@ print(pt.report["use_layer"], pt.report["mean_gain"])
 prediction = pt(question="...")    # same call signature as your program
 ```
 
-TRIBES 1.2 lets the layer's own agents think longer than the program: give them their own LM. On tool tasks (multi-hop
+MORPHEN 1.2 lets the layer's own agents think longer than the program: give them their own LM. On tool tasks (multi-hop
 QA, retrieval) also give them more steps and one fresh run when they return nothing or abstain:
 
 ```python
 agent_lm = dspy.LM("openrouter/z-ai/glm-5.3-flash", reasoning_effort="high", max_tokens=32768)
-pt = Tribes(program, agent_lm=agent_lm, examples=train)                       # reasoning tasks
-pt = Tribes(program, agent_lm=agent_lm, max_iters=16, agent_retry=True,       # tool tasks
-            task=tribes.tasks.tool_qa(), examples=train)
+pt = Morphen(program, agent_lm=agent_lm, examples=train)                       # reasoning tasks
+pt = Morphen(program, agent_lm=agent_lm, max_iters=16, agent_retry=True,       # tool tasks
+            task=morphen.tasks.tool_qa(), examples=train)
 ```
 
 The program itself keeps your task LM; so does the program's draft inside the reviewer.
@@ -138,7 +141,7 @@ two of three votes. `fit` enables the verifier per task only if it wins clearly 
 
 ### Task adapters
 
-`tribes.tasks` ships what the research used per task type, all label-free: `math()` (answers compare by value),
+`morphen.tasks` ships what the research used per task type, all label-free: `math()` (answers compare by value),
 `choice()` (option letters), `sql(db_for)` (result-set agreement, a read-only `run_sql` tool, "the query runs"),
 `code(tests_for)` (behavioural agreement on the public-test inputs, `run_public_tests`), `plan(validate)` (stated
 constraints), `tool_qa()` (an abstention is not an answer) and `free_text()`.
@@ -149,7 +152,7 @@ taking the reviewer's set by about +6 pp on development data for every optimizer
 
 ### Never worse than the program
 
-`fit` runs the forms on labeled selection data and compares TRIBES with the program item by item. With the default
+`fit` runs the forms on labeled selection data and compares MORPHEN with the program item by item. With the default
 `switch="do_no_harm"` (the 1.0 rule) the layer is used unless it is shown worse by more than one clustered standard
 error; `switch="non_inferiority"` accepts it only if it is shown to be at most `margin` worse. `switch_power` gives the
 operating characteristic of either for your sample size. If the layer is not used, the wrapped object is exactly the
@@ -157,29 +160,29 @@ program, at exactly its cost.
 
 ## Results
 
-GLM 5.3 Flash as the task model; each optimizer run with its official settings; every number is TRIBES minus that
+GLM 5.3 Flash as the task model; each optimizer run with its official settings; every number is MORPHEN minus that
 optimizer's own program on the same items.
 
 ### Every optimizer, fresh test items
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daglar-dragomirov/tribes/main/assets/chart-testc-gepa-dark.png">
-    <img src="https://raw.githubusercontent.com/daglar-dragomirov/tribes/main/assets/chart-testc-gepa-light.png" alt="TEST-C: GEPA (grey) and GEPA + TRIBES 1.2 (red) per benchmark" width="820">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/chart-testc-gepa-dark.png">
+    <img src="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/chart-testc-gepa-light.png" alt="TEST-C: GEPA (grey) and GEPA + MORPHEN 1.2 (red) per benchmark" width="820">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daglar-dragomirov/tribes/main/assets/chart-testc-mipro-dark.png">
-    <img src="https://raw.githubusercontent.com/daglar-dragomirov/tribes/main/assets/chart-testc-mipro-light.png" alt="TEST-C: MIPROv2 (grey) and MIPROv2 + TRIBES 1.2 (red) per benchmark" width="820">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/chart-testc-mipro-dark.png">
+    <img src="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/chart-testc-mipro-light.png" alt="TEST-C: MIPROv2 (grey) and MIPROv2 + MORPHEN 1.2 (red) per benchmark" width="820">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daglar-dragomirov/tribes/main/assets/chart-testc-simba-dark.png">
-    <img src="https://raw.githubusercontent.com/daglar-dragomirov/tribes/main/assets/chart-testc-simba-light.png" alt="TEST-C: SIMBA (grey) and SIMBA + TRIBES 1.2 (red) per benchmark" width="820">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/chart-testc-simba-dark.png">
+    <img src="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/chart-testc-simba-light.png" alt="TEST-C: SIMBA (grey) and SIMBA + MORPHEN 1.2 (red) per benchmark" width="820">
   </picture>
 </p>
 
@@ -188,7 +191,7 @@ Mean of the three optimizers:
 | | AIME 2026 | HoVer | NATURAL PLAN | GPQA-ext. | ToolHop | BIRD | IFBench | **all** |
 |---|---|---|---|---|---|---|---|---|
 | program | 61.1 | 68.7 | 79.3 | 64.2 | 68.1 | 70.0 | 90.2 | **71.7** |
-| **program + TRIBES** | **96.7** | **89.0** | **98.7** | **73.4** | **76.6** | **74.7** | 92.9 | **86.0** |
+| **program + MORPHEN** | **96.7** | **89.0** | **98.7** | **73.4** | **76.6** | **74.7** | 92.9 | **86.0** |
 | gain | **+35.6 pp** | **+20.3 pp** | **+19.3 pp** | **+9.2 pp** | **+8.5 pp** | **+4.7 pp** | +2.7 pp | **+14.3 pp** |
 
 ### All 13 benchmarks (development)
@@ -197,8 +200,8 @@ Measured while the method was being built, so read it as an upper bound; the tes
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daglar-dragomirov/tribes/main/assets/chart-dev-dark.png">
-    <img src="https://raw.githubusercontent.com/daglar-dragomirov/tribes/main/assets/chart-dev-light.png" alt="Development, all 13 benchmarks: the program (grey) and the program with TRIBES (red)" width="820">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/chart-dev-dark.png">
+    <img src="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/chart-dev-light.png" alt="Development, all 13 benchmarks: the program (grey) and the program with MORPHEN (red)" width="820">
   </picture>
 </p>
 
@@ -228,17 +231,17 @@ before they were opened and are the numbers to quote; they are separate tests on
 Development numbers are post hoc (the components were designed while these outputs were visible): read them as an upper
 bound. — : no held-out items for that benchmark in that test. Bold in the 1.2 column: significant after Holm.
 
-**Fresh test (TEST-C, TRIBES 1.2)** — 1,323 new items, used nowhere in development or in the earlier tests; the 1.2
+**Fresh test (TEST-C, MORPHEN 1.2)** — 1,323 new items, used nowhere in development or in the earlier tests; the 1.2
 settings and the analysis were pre-registered before any model saw them (per-optimizer charts at the top of this page):
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daglar-dragomirov/tribes/main/assets/chart-testc-dark.png">
-    <img src="https://raw.githubusercontent.com/daglar-dragomirov/tribes/main/assets/chart-testc-light.png" alt="TEST-C: the program (grey) and the program with TRIBES 1.2 (red), mean over the three optimizers" width="760">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/chart-testc-dark.png">
+    <img src="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/chart-testc-light.png" alt="TEST-C: the program (grey) and the program with MORPHEN 1.2 (red), mean over the three optimizers" width="760">
   </picture>
 </p>
 
-| benchmark (test items per cell) | GEPA + TRIBES | MIPROv2 + TRIBES | SIMBA + TRIBES | benchmark mean, 95 % CI |
+| benchmark (test items per cell) | GEPA + MORPHEN | MIPROv2 + MORPHEN | SIMBA + MORPHEN | benchmark mean, 95 % CI |
 |---|---|---|---|---|
 | AIME 2026 (30, shared) | +36.7 | +43.3 | +26.7 | **+35.6** [+24.4, +47.8] |
 | HoVer (100) | +23.0 | +19.0 | +19.0 | **+20.3** [+16.0, +25.0] |
@@ -255,15 +258,15 @@ the gain is the layer, not just more thinking: on HoVer, ToolHop and BIRD that c
 points. The exception, reported as is: on GPQA-extended (+14.4) and IFBench (+4.1) the program at high effort alone
 beats 1.2, whose program form keeps the task model's effort; those two reward thinking more than extra forms.
 
-**Fresh test (TEST-B, TRIBES 1.1)** — 1,010 new items, used nowhere in development or in the sealed test; the 1.1
+**Fresh test (TEST-B, MORPHEN 1.1)** — 1,010 new items, used nowhere in development or in the sealed test; the 1.1
 policy and the analysis were pre-registered before any model saw them:
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daglar-dragomirov/tribes/main/assets/chart-testb-dark.png">
-  <img src="https://raw.githubusercontent.com/daglar-dragomirov/tribes/main/assets/chart-testb-light.png" alt="TEST-B: the program (grey) and the program with TRIBES 1.1 (red), mean over the three optimizers" width="760">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/chart-testb-dark.png">
+  <img src="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/chart-testb-light.png" alt="TEST-B: the program (grey) and the program with MORPHEN 1.1 (red), mean over the three optimizers" width="760">
 </picture>
 
-| benchmark (test items) | GEPA + TRIBES | MIPROv2 + TRIBES | SIMBA + TRIBES | benchmark mean, 95 % CI |
+| benchmark (test items) | GEPA + MORPHEN | MIPROv2 + MORPHEN | SIMBA + MORPHEN | benchmark mean, 95 % CI |
 |---|---|---|---|---|
 | HoVer (150) | +12.7 | +8.0 | +16.7 | **+12.4** [+8.9, +16.4] |
 | HotpotQA (200) | +7.0 | +3.0 | +2.5 | **+4.2** [+1.8, +6.8] |
@@ -273,13 +276,13 @@ policy and the analysis were pre-registered before any model saw them:
 | **mean** | +4.8 | +4.8 | +4.7 | **+4.7** [+3.4, +6.1] |
 
 Bold: significant (one-sided α = 0.025, Holm over the five benchmarks; the mean: p = 0.0001). Pre-registered
-expectation: about +6 pp. On the same items TRIBES 1.0-lite gains +2.5 pp, so 1.1 adds **+2.2 pp** [+1.5, +3.0] over 1.0.
+expectation: about +6 pp. On the same items MORPHEN 1.0-lite gains +2.5 pp, so 1.1 adds **+2.2 pp** [+1.5, +3.0] over 1.0.
 On HoVer the set merge beats merging three samples of the program by **+7.1 pp** [+4.4, +10.2]: the gain is not just
 more sampling.
 
-**Sealed test (TEST-A)** — opened once, after the rule and every per-task decision were frozen (TRIBES 1.0-lite):
+**Sealed test (TEST-A)** — opened once, after the rule and every per-task decision were frozen (MORPHEN 1.0-lite):
 
-| benchmark (test items) | GEPA + TRIBES | MIPROv2 + TRIBES | SIMBA + TRIBES |
+| benchmark (test items) | GEPA + MORPHEN | MIPROv2 + MORPHEN | SIMBA + MORPHEN |
 |---|---|---|---|
 | NATURAL PLAN (200) | **+13.5** | **+17.0** | **+10.5** |
 | LiveCodeBench (82) | **+11.0** | **+14.6** | **+13.4** |
@@ -290,9 +293,9 @@ more sampling.
 
 Bold: 95 % confidence interval above zero. No cell has its interval below zero.
 
-**Development (TRIBES 1.1)** — 13 benchmarks × 3 optimizers = 36 cells, post hoc:
+**Development (MORPHEN 1.1)** — 13 benchmarks × 3 optimizers = 36 cells, post hoc:
 
-| benchmark | GEPA + TRIBES | MIPROv2 + TRIBES | SIMBA + TRIBES |
+| benchmark | GEPA + MORPHEN | MIPROv2 + MORPHEN | SIMBA + MORPHEN |
 |---|---|---|---|
 | AIME | +38.0 | +23.3 | +32.0 |
 | BIRD | +28.5 | +15.0 | +26.0 |
@@ -308,11 +311,11 @@ Bold: 95 % confidence interval above zero. No cell has its interval below zero.
 | τ²-bench | 0.0 | — | — |
 | BFCL | 0.0 | — | 0.0 |
 
-| | TRIBES 1.1 | 1.0 full | 1.0 lite |
+| | MORPHEN 1.1 | 1.0 full | 1.0 lite |
 |---|---|---|---|
-| GEPA + TRIBES | +11.9 | +10.1 | +9.3 |
-| MIPROv2 + TRIBES | +10.8 | +8.7 | +8.4 |
-| SIMBA + TRIBES | +12.1 | +9.6 | +8.9 |
+| GEPA + MORPHEN | +11.9 | +10.1 | +9.3 |
+| MIPROv2 + MORPHEN | +10.8 | +8.7 | +8.4 |
+| SIMBA + MORPHEN | +12.1 | +9.6 | +8.9 |
 | **all 36 cells** | **+11.6** | **+9.5** | **+8.9** |
 
 No cell below the program. What 1.1 adds over 1.0 here: BIRD agents that can run SQL, the set merge on HoVer, the
@@ -346,7 +349,7 @@ model (1.1); with `agent_lm` at a higher reasoning effort (1.2) the agents cost 
 ## API
 
 ```python
-Tribes(program, *, mode="full", task=None, tools=(), answer_key=None, checker=None, examples=None,
+Morphen(program, *, mode="full", task=None, tools=(), answer_key=None, checker=None, examples=None,
            verifier=None, switch="do_no_harm", z=None, margin=0.02, parallel=True, independent=True,
            callbacks=(), prices=None, input_fields=None, output_field=None, max_iters=8, retries=3,
            agent_lm=None, agent_retry=False)
@@ -356,7 +359,7 @@ Tribes(program, *, mode="full", task=None, tools=(), answer_key=None, checker=No
 |---|---|
 | `program` | any `dspy.Module`, usually an optimizer's output |
 | `mode` | `"full"`: program + reviewer, agent on disagreement, vote · `"lite"`: reviewer only |
-| `task` | a `tribes.tasks` adapter: answer key, checker, tools and verifier evidence for a task type |
+| `task` | a `morphen.tasks` adapter: answer key, checker, tools and verifier evidence for a task type |
 | `tools` | task tools for both agents and the verifier (`run_python` is always included) |
 | `answer_key` | `callable(prediction) -> hashable`: how two answers are compared |
 | `checker` | `callable(inputs, prediction) -> bool \| None`: a deterministic, label-free check |
@@ -376,8 +379,8 @@ Tribes(program, *, mode="full", task=None, tools=(), answer_key=None, checker=No
 | `cost_report()` | calls, failures, seconds, tokens and dollars per form; cost relative to the program |
 | `save_fit(path)`, `load_fit(path)` | persist the task decision |
 
-Command line: `tribes replay rows.jsonl --mode both` applies the rules to saved per-item outputs with no model
-calls; `tribes report fit.json` prints a saved decision.
+Command line: `morphen replay rows.jsonl --mode both` applies the rules to saved per-item outputs with no model
+calls; `morphen report fit.json` prints a saved decision.
 
 ## FAQ
 
@@ -397,11 +400,11 @@ isolated environment.
 ## Citation
 
 ```bibtex
-@software{dragomirov2026tribes,
+@software{dragomirov2026morphen,
   author = {Dragomirov, Daglar},
-  title  = {TRIBES: Inference-time answer selection for optimized DSPy programs},
+  title  = {MORPHEN: Inference-time answer selection for optimized DSPy programs},
   year   = {2026},
-  url    = {https://github.com/daglar-dragomirov/tribes}
+  url    = {https://github.com/daglar-dragomirov/morphen}
 }
 ```
 

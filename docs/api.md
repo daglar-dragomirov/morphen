@@ -1,8 +1,8 @@
 # API reference
 
-## Tribes
+## Morphen
 
-::: tribes.Tribes
+::: morphen.Morphen
     options:
       members:
         - fit
@@ -14,11 +14,11 @@
         - save_fit
         - load_fit
 
-::: tribes.Selection
+::: morphen.Selection
 
 ## Task adapters
 
-::: tribes.tasks
+::: morphen.tasks
     options:
       members:
         - Task
@@ -32,46 +32,46 @@
 
 ## Verifier
 
-::: tribes.Verifier
+::: morphen.Verifier
 
-::: tribes.VerifierGate
+::: morphen.VerifierGate
 
 ## Selection rules and task switches
 
-::: tribes.pick
+::: morphen.pick
 
-::: tribes.contested
+::: morphen.contested
 
-::: tribes.do_no_harm
+::: morphen.do_no_harm
 
-::: tribes.non_inferiority
+::: morphen.non_inferiority
 
-::: tribes.switch_power
+::: morphen.switch_power
 
-::: tribes.paired_stats
+::: morphen.paired_stats
 
-::: tribes.text_key
+::: morphen.text_key
 
 ## Observability and cost
 
-::: tribes.Callback
+::: morphen.Callback
 
-::: tribes.LoggingCallback
+::: morphen.LoggingCallback
 
-::: tribes.JSONLCallback
+::: morphen.JSONLCallback
 
-::: tribes.Ledger
+::: morphen.Ledger
 
 ## Offline replay
 
-::: tribes.replay
+::: morphen.replay
 
 ## Forms and tools
 
-::: tribes.Assembled
+::: morphen.Assembled
 
-::: tribes.Liquid
+::: morphen.Liquid
 
-::: tribes.run_python
+::: morphen.run_python
 
-::: tribes.item_tool
+::: morphen.item_tool

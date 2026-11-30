@@ -11,7 +11,7 @@
 The cost multiples are for 1.1 (the agents on the task model). With `agent_lm` at a higher reasoning effort (1.2) the
 agents' calls are longer and cost more; the program's calls do not change.
 
-On fresh items (TEST-B, 15 cells, TRIBES 1.1) `full` beat `lite` by +2.0 pp [+1.2, +2.7] on the same forms. The
+On fresh items (TEST-B, 15 cells, MORPHEN 1.1) `full` beat `lite` by +2.0 pp [+1.2, +2.7] on the same forms. The
 per-task choice of mode (fixed on selection data) gained +4.7 pp over the programs, and `full` everywhere plus the verifier
 +5.2 pp.
 
@@ -23,7 +23,7 @@ independent forms adds the most.
 
 Either way, `fit` decides per task whether the layer is used at all. Where it is switched off, the cost is the program's.
 
-## What the tests used (TRIBES 1.2)
+## What the tests used (MORPHEN 1.2)
 
 | task type (benchmarks) | mode | agents' reasoning effort | agent steps · retry | extra |
 |---|---|---|---|---|

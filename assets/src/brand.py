@@ -1,5 +1,5 @@
-# Generates the TRIBES identity (needs shapely, pillow; font: Windows Bahnschrift).
-"""TRIBES identity: black, white, blood red; hard 45-degree cuts. Geometry -> SVG + supersampled PNG.
+# Generates the MORPHEN identity (needs shapely, pillow; font: Windows Bahnschrift).
+"""MORPHEN identity: black, white, blood red; hard 45-degree cuts. Geometry -> SVG + supersampled PNG.
 Usage: python brand.py OUT_DIR"""
 import sys
 from pathlib import Path
@@ -70,9 +70,29 @@ def S():
              box(52, 0, 72, 32), box(0, 68, 20, 100))
 
 
+def M():
+    return U(box(0, 0, 92, 20), box(0, 0, 20, 100), box(36, 0, 56, 72), box(72, 0, 92, 100))
+
+
+def O():  # noqa: E743
+    return box(0, 0, 72, 100).difference(box(20, 20, 52, 80))
+
+
+def P():
+    return U(box(0, 0, 72, 60).difference(box(20, 20, 52, 40)), box(0, 0, 20, 100))
+
+
+def H():
+    return U(box(0, 0, 20, 100), box(52, 0, 72, 100), box(0, 40, 72, 60))
+
+
+def N():
+    return U(box(0, 0, 20, 100), box(52, 0, 72, 100), Polygon([(0, 0), (22, 0), (72, 100), (50, 100)]))
+
+
 def wordmark(gap=16):
     parts, x = [], 0
-    for f in (T, Rr, I, B, E, S):
+    for f in (M, O, Rr, P, H, E, N):
         g = chamfer(cut_corners(f()))
         parts.append(affinity.translate(g, x, 0))
         x += g.bounds[2] - g.bounds[0] + gap
@@ -164,7 +184,7 @@ def mark_layers(mono, red, dx=0, dy=0):
 for name, mono, red in (("light", INK, RED), ("dark", WHITE, RED_D)):
     suffix = "" if name == "light" else "-dark"
     render(mark_layers(mono, red, 4, 4), 512, 512, 512 / 108).save(OUT / f"mark{suffix}-512.png")
-    write_svg(OUT / f"tribes-mark{suffix}.svg", mark_layers(mono, red), 100, 100)
+    write_svg(OUT / f"morphen-mark{suffix}.svg", mark_layers(mono, red), 100, 100)
 
 # tile icons (black tile, white + red): favicon, apple touch, header
 tile = Polygon([(0, 0), (100, 0), (100, 100), (0, 100)])
@@ -174,7 +194,7 @@ for px, fname in ((32, "favicon-32.png"), (180, "apple-touch-icon.png"), (512, "
     render([(affinity.scale(tile, u / 100, u / 100, origin=(0, 0)), INK, 0, 0)] + mark_layers(WHITE, RED_D, pad, pad),
            px, px, px / u).save(OUT / fname)
 render(mark_layers(WHITE, RED_D, 2, 2), 208, 208, 208 / 104).save(OUT / "logo-header.png")
-write_svg(OUT / "tribes-mark-small.svg", [(tile, INK, 0, 0)] + mark_layers(WHITE, RED_D), 100, 100)
+write_svg(OUT / "morphen-mark-small.svg", [(tile, INK, 0, 0)] + mark_layers(WHITE, RED_D), 100, 100)
 
 # lockup: mark (110 units tall) + wordmark (cap 62 units), red rule under the word
 WS = 0.62
@@ -191,7 +211,7 @@ def lockup_layers(mono, red):
 for name, mono, red in (("light", INK, RED), ("dark", WHITE, RED_D)):
     s = 8
     render(lockup_layers(mono, red), int(LW * s), int(LH * s), s).save(OUT / f"lockup-{name}.png")
-    write_svg(OUT / f"tribes-lockup-{name}.svg", lockup_layers(mono, red), round(LW, 1), LH)
+    write_svg(OUT / f"morphen-lockup-{name}.svg", lockup_layers(mono, red), round(LW, 1), LH)
 
 # social preview 1280 x 640
 W, H = 1280, 640
@@ -210,12 +230,12 @@ lk = render(lockup_layers(WHITE, RED_D), int(LW * 1.85), int(LH * 1.85), 1.85)
 img.alpha_composite(lk, (96, 104))
 d.text((100, 104 + lk.size[1] + 22), "INFERENCE-TIME ANSWER SELECTION", font=font(30, "SemiBold"), fill=WHITE)
 d.text((100, 104 + lk.size[1] + 62), "FOR OPTIMIZED DSPY PROGRAMS  ·  GEPA  ·  MIPROv2  ·  SIMBA", font=font(22, "SemiBold"), fill=ASH)
-stats = (("+43 pp", "UP TO  ·  AIME 2026"), ("-50 %", "ERRORS"), ("87.3 %", "GEPA + TRIBES"))
+stats = (("+43 pp", "UP TO  ·  AIME 2026"), ("-50 %", "ERRORS"), ("87.3 %", "GEPA + MORPHEN"))
 for i, (big, small) in enumerate(stats):
     x, y = 100 + 262 * i, 450
     d.polygon([(x, y), (x + 6, y), (x + 6, y + 96), (x, y + 96)], fill=RED_D)
     d.text((x + 24, y - 6), big, font=font(52), fill=WHITE)
     d.text((x + 24, y + 72), small, font=font(17, "SemiBold"), fill=ASH)
-d.text((W - 100, H - 62), "pip install tribes", font=font(24, "SemiBold"), fill=WHITE, anchor="rs")
+d.text((W - 100, H - 62), "pip install morphen", font=font(24, "SemiBold"), fill=WHITE, anchor="rs")
 img.convert("RGB").save(OUT / "social-preview.png", optimize=True)
 print("ok", sorted(p.name for p in OUT.iterdir()))

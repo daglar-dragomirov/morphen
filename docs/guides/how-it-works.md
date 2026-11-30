@@ -1,6 +1,6 @@
 # How it works
 
-TRIBES never changes the optimized program. It adds two forms around it and a rule that picks one output.
+MORPHEN never changes the optimized program. It adds two forms around it and a rule that picks one output.
 
 ## The three forms
 
@@ -28,7 +28,7 @@ does better than the layer; there the extra thinking is what helps.
 
 ## Set-valued outputs: merge instead of select
 
-When the output is a set scored by recall (retrieved documents, cited sources), `tribes.tasks.doc_set()` makes the
+When the output is a set scored by recall (retrieved documents, cited sources), `morphen.tasks.doc_set()` makes the
 layer merge rather than pick: an element-wise vote over the three forms' sets, capped at the program's own output size.
 On HoVer it beat merging three samples of the program by +7.1 pp (TEST-B); the whole layer gains +20.3 pp there on
 TEST-C.
@@ -73,7 +73,7 @@ draft. In `full` mode the agent runs only when the program and the reviewer disa
 
 ## Never worse than the program
 
-`fit` compares TRIBES with the program item by item on labeled selection data. Let *d* be the mean difference and
+`fit` compares MORPHEN with the program item by item on labeled selection data. Let *d* be the mean difference and
 *se* its standard error (clustered when items repeat). The layer is used only if
 
 **d + 1.0 × se ≥ 0**

@@ -1,9 +1,9 @@
-"""TRIBES 1.2 agent settings: the agents' own LM (the program keeps the task LM) and one retry on an empty or abstained
+"""MORPHEN 1.2 agent settings: the agents' own LM (the program keeps the task LM) and one retry on an empty or abstained
 output."""
 import dspy
 
-from tribes import Tribes
-from tribes.forms import Assembled, Liquid, _run_agent
+from morphen import Morphen
+from morphen.forms import Assembled, Liquid, _run_agent
 
 
 class FakeAgent:
@@ -37,10 +37,10 @@ def test_retry_once_on_refusal_or_empty():
     assert _run_agent(d, None, False, "answer", question="q").answer == "unknown" and len(d.seen) == 1
 
 
-def test_tribes_passes_agent_settings_to_both_agents():
+def test_morphen_passes_agent_settings_to_both_agents():
     prog = dspy.Predict("question -> answer")
     lm = object()
-    t = Tribes(prog, agent_lm=lm, agent_retry=True, max_iters=16)
+    t = Morphen(prog, agent_lm=lm, agent_retry=True, max_iters=16)
     for name in ("liquid", "assembled"):
         f = t.forms[name]
         assert isinstance(f, (Liquid, Assembled))
@@ -49,5 +49,5 @@ def test_tribes_passes_agent_settings_to_both_agents():
 
 
 def test_default_is_unchanged():
-    t = Tribes(dspy.Predict("question -> answer"))
+    t = Morphen(dspy.Predict("question -> answer"))
     assert t.forms["liquid"].lm_override is None and t.forms["liquid"].retry is False

@@ -1,4 +1,4 @@
-"""TRIBES: an optimizer-agnostic, never-worse layer on top of an optimized DSPy program."""
+"""MORPHEN: an optimizer-agnostic, never-worse layer on top of an optimized DSPy program."""
 from __future__ import annotations
 
 import asyncio
@@ -21,7 +21,7 @@ from .tasks import Task
 from .usage import Ledger, Prices, timed
 from .verify import Verifier, VerifierGate, distinct_candidates
 
-log = logging.getLogger("tribes")
+log = logging.getLogger("morphen")
 
 FIT_FORMAT = 2
 
@@ -54,7 +54,7 @@ def _parallel(thunks: Mapping[str, Callable[[], Any]], workers: int) -> dict[str
 
 @dataclass
 class Selection:
-    """What TRIBES did for one input."""
+    """What MORPHEN did for one input."""
     form: str                                   # the form whose prediction is returned
     reason: str                                 # vote / reviewer / fallback / none / verifier / program-only
     predictions: dict[str, Any] = field(default_factory=dict)
@@ -69,12 +69,12 @@ class Selection:
         return self.predictions.get(self.form)
 
 
-class Tribes(dspy.Module):
-    """Wrap an optimized DSPy program in the three TRIBES forms and the 1.0 selection rule.
+class Morphen(dspy.Module):
+    """Wrap an optimized DSPy program in the three MORPHEN forms and the 1.0 selection rule.
 
     Typical use::
 
-        pt = Tribes(optimized_program, task=tribes.tasks.math())
+        pt = Morphen(optimized_program, task=morphen.tasks.math())
         pt.fit(selection_examples, metric)      # labeled data the optimizer saw (train + val) is fine
         prediction = pt(question="...")
 
@@ -84,7 +84,7 @@ class Tribes(dspy.Module):
     ``fit`` decides once per task whether the layer is used at all (non-inferiority on the selection data, ``z``
     standard errors); if not, the wrapped object behaves exactly like the program.
 
-    TRIBES 1.2 settings: ``agent_lm`` gives the layer's own agents (reviewer and agent) their own LM, typically the task
+    MORPHEN 1.2 settings: ``agent_lm`` gives the layer's own agents (reviewer and agent) their own LM, typically the task
     model at a higher reasoning effort, while the program and the reviewer's draft keep the task LM; for tool tasks
     ``max_iters=16`` and ``agent_retry=True`` (one fresh run when an agent's output is empty or an abstention).
     """
@@ -169,7 +169,7 @@ class Tribes(dspy.Module):
         if not self.independent or lm is None or not hasattr(lm, "copy"):
             return contextlib.nullcontext()
         try:
-            return dspy.context(lm=lm.copy(rollout_id=f"tribes:{name}:{attempt}"))
+            return dspy.context(lm=lm.copy(rollout_id=f"morphen:{name}:{attempt}"))
         except Exception as e:  # an LM that cannot be copied keeps its own caching
             log.debug("cannot set rollout_id on %s: %s", type(lm).__name__, e)
             return contextlib.nullcontext()
@@ -251,7 +251,7 @@ class Tribes(dspy.Module):
 
     # ------------------------------------------------------------------ inference
     def explain(self, **inputs) -> Selection:
-        """Run TRIBES on one input and return the full :class:`Selection` (all form outputs, keys, checks)."""
+        """Run MORPHEN on one input and return the full :class:`Selection` (all form outputs, keys, checks)."""
         missing = [k for k in self.input_fields if k not in inputs]
         if missing:
             raise TypeError(f"missing input fields: {missing}")
@@ -311,7 +311,7 @@ class Tribes(dspy.Module):
 
     # ------------------------------------------------------------------ the task decision
     def fit(self, selection_set: Sequence[dspy.Example], metric: Callable[..., Any], num_threads: int = 8,
-            cluster: Callable[[dspy.Example], Hashable] | None = None) -> Tribes:
+            cluster: Callable[[dspy.Example], Hashable] | None = None) -> Morphen:
         """Run the forms on labeled selection data and decide once whether the layer (and the verifier) is used."""
         def score(ex, pred):
             if pred is None:
@@ -367,7 +367,7 @@ class Tribes(dspy.Module):
                        "switch": self.switch, "margin": self.margin if self.switch == "non_inferiority" else None,
                        "mode": self.mode,
                        "program_score": sum(r["scores"]["rigid"] for r in rows) / n if n else 0.0,
-                       "tribes_score": sum(r["scores"][r["final_form"]] for r in rows) / n if n else 0.0,
+                       "morphen_score": sum(r["scores"][r["final_form"]] for r in rows) / n if n else 0.0,
                        "oracle_score": sum(max(r["scores"].values()) for r in rows) / n if n else 0.0,
                        "form_scores": {f: sum(r["scores"].get(f, 0.0) for r in rows) / n if n else 0.0
                                        for f in (*FORMS, *(("merged",) if self.combine else ()))},
@@ -388,14 +388,14 @@ class Tribes(dspy.Module):
             "z": self.z, "output_field": self.output_field, "input_fields": self.input_fields}
 
     def save_fit(self, path: str, items: bool = False) -> None:
-        """Save the task decision (and optionally the per-item rows, which ``tribes replay`` reads)."""
+        """Save the task decision (and optionally the per-item rows, which ``morphen replay`` reads)."""
         data = self.decision()
         if items:
             data["items"] = self.report.get("items", [])
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2, default=str)
 
-    def load_fit(self, path: str) -> Tribes:
+    def load_fit(self, path: str) -> Morphen:
         """Restore a saved task decision, so a deployed program does not re-run ``fit``."""
         with open(path, encoding="utf-8") as f:
             data = json.load(f)

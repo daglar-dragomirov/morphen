@@ -3,10 +3,10 @@
 ## Install
 
 ```bash
-pip install tribes
+pip install morphen
 ```
 
-TRIBES needs Python 3.10+ and DSPy 3. It works with any language model DSPy supports.
+MORPHEN needs Python 3.10+ and DSPy 3. It works with any language model DSPy supports.
 
 ## 1. Get a program
 
@@ -22,9 +22,9 @@ program = dspy.GEPA(metric=metric, auto="medium").compile(student, trainset=trai
 ## 2. Wrap it
 
 ```python
-from tribes import Tribes
+from morphen import Morphen
 
-pt = Tribes(program, mode="full", examples=train)
+pt = Morphen(program, mode="full", examples=train)
 ```
 
 `examples` are a few labeled items whose correct outputs are shown to the agents, so they follow the expected format.
@@ -37,7 +37,7 @@ pt.fit(train + val, metric, num_threads=8)
 print(pt.report["use_layer"], pt.report["mean_gain"], pt.report["se"])
 ```
 
-`fit` runs the three forms on labeled data and checks that TRIBES is not worse than the program by more than one
+`fit` runs the three forms on labeled data and checks that MORPHEN is not worse than the program by more than one
 standard error. The data the optimizer already saw is fine here. If the answer is no, `pt` behaves exactly like the
 program.
 
@@ -50,14 +50,14 @@ print(prediction.answer)
 
 The call signature is the program's. The returned object is the prediction of the chosen form.
 
-!!! tip "TRIBES 1.2: let the agents think longer"
+!!! tip "MORPHEN 1.2: let the agents think longer"
     Give the layer's own agents their own LM, e.g. the task model at a higher reasoning effort; the program keeps your
     task LM. On tool tasks add `max_iters=16, agent_retry=True`. On the pre-registered TEST-C this is +14.3 pp over the
     programs.
 
     ```python
     agent_lm = dspy.LM("openrouter/z-ai/glm-5.3-flash", reasoning_effort="high", max_tokens=32768)
-    pt = Tribes(program, agent_lm=agent_lm, examples=train).fit(train + val, metric)
+    pt = Morphen(program, agent_lm=agent_lm, examples=train).fit(train + val, metric)
     ```
 
 !!! tip "Make it stronger on your task"

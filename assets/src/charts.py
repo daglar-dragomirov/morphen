@@ -1,7 +1,7 @@
-"""All result charts, one style: TEST-C per optimizer and the mean, and TEST-B (TRIBES 1.1). TEST-C charts: the optimizer's own program (grey) and the same program with TRIBES (red), accuracy in %; the gain
+"""All result charts, one style: TEST-C per optimizer and the mean, and TEST-B (MORPHEN 1.1). TEST-C charts: the optimizer's own program (grey) and the same program with MORPHEN (red), accuracy in %; the gain
 in percentage points is printed at the end of the red bar.
   chart-testc-*      per benchmark, mean over GEPA, MIPROv2 and SIMBA
-  chart-testc-<optimizer>-*  per optimizer (GEPA vs GEPA + TRIBES, ...), per benchmark
+  chart-testc-<optimizer>-*  per optimizer (GEPA vs GEPA + MORPHEN, ...), per benchmark
 Sources: research/results/testc_result.json, testb_result.json. Usage: python charts.py OUT_DIR"""
 import json
 import sys
@@ -32,7 +32,7 @@ res = json.load(open(SRC))
 cells = [c for c in res["cells"] if c["ok"]]
 P = res["primary"]
 
-# per benchmark: (label, grey label, red label, program, tribes, gain, significant)
+# per benchmark: (label, grey label, red label, program, morphen, gain, significant)
 bench = []
 for ds, e in res["per_benchmark_holm"].items():
     cs = [c["info"] for c in cells if c["ds"] == ds]
@@ -47,7 +47,7 @@ opt = []
 for o, lab in OPTS.items():
     cs = [c["info"] for c in cells if c["opt"] == o]
     pr, tr = sum(c["prog"] for c in cs) / len(cs), sum(c["v12"] for c in cs) / len(cs)
-    opt.append((lab, lab, f"{lab} + TRIBES", pr, tr, tr - pr, True))
+    opt.append((lab, lab, f"{lab} + MORPHEN", pr, tr, tr - pr, True))
 
 THEMES = {
     "light": dict(bg="#FFFFFF", ink="#0A0A0B", muted="#5C5C62", grid="#E9E9EB", red="#A0000C", grey="#B9B9BE",
@@ -149,7 +149,7 @@ def draw(rows, fname, title, subtitle, legend, xlabel, size, left, per_bar, ns_n
 
 
 draw(bench, "chart-testc", "GEPA · MIPROv2 · SIMBA  ·  MEAN", None,
-     ("PROGRAM", "PROGRAM + TRIBES"),
+     ("PROGRAM", "PROGRAM + MORPHEN"),
      None, (10, 7.4), 0.165, False)
 order = [r[0] for r in bench[:-1]]
 key = {NAMES[k].upper(): k for k in NAMES}
@@ -160,12 +160,12 @@ for o, lab in OPTS.items():
     rows.sort(key=lambda r: -r[5])  # each chart: largest gain first
     pr, tr = sum(r[3] for r in rows) / len(rows), sum(r[4] for r in rows) / len(rows)
     rows.append(("ALL BENCHMARKS", None, None, pr, tr, tr - pr, True))
-    draw(rows, f"chart-testc-{o}", f"{lab}  vs  {lab} + TRIBES", None, (lab, f"{lab} + TRIBES"),
+    draw(rows, f"chart-testc-{o}", f"{lab}  vs  {lab} + MORPHEN", None, (lab, f"{lab} + MORPHEN"),
          None, (10, 7.4), 0.19, False, ns_note=False)
     print(lab, [(r[0], round(r[3], 1), round(r[4], 1), round(r[5], 1)) for r in rows])
 
 
-# TEST-B (TRIBES 1.1), same style: per benchmark, mean over the three optimizers
+# TEST-B (MORPHEN 1.1), same style: per benchmark, mean over the three optimizers
 tb = json.load(open(SRC.parent / "testb_result.json"))
 TBN = {"hover": "HoVer", "hotpotqa": "HotpotQA", "bird": "BIRD", "toolhop": "ToolHop", "gpqa": "GPQA"}
 rows = []
@@ -176,11 +176,11 @@ for ds, e in tb["per_benchmark_holm"].items():
 rows.sort(key=lambda r: -r[5])
 pr, tr = sum(r[3] for r in rows) / len(rows), sum(r[4] for r in rows) / len(rows)
 rows.append(("ALL BENCHMARKS", None, None, pr, tr, tr - pr, tb["primary"]["claim"]))
-draw(rows, "chart-testb", "GEPA · MIPROv2 · SIMBA  ·  MEAN", None, ("PROGRAM", "PROGRAM + TRIBES"), None, (10, 5.6),
+draw(rows, "chart-testb", "GEPA · MIPROv2 · SIMBA  ·  MEAN", None, ("PROGRAM", "PROGRAM + MORPHEN"), None, (10, 5.6),
      0.165, False)
 print("testb", [(r[0], round(r[3], 1), round(r[4], 1), round(r[5], 2)) for r in rows])
 
-# development, all 13 benchmarks (TRIBES 1.1, post hoc): mean over the optimizers that have the cell
+# development, all 13 benchmarks (MORPHEN 1.1, post hoc): mean over the optimizers that have the cell
 dev = json.load(open(SRC.parent / "dev11_cells.json"))["cells"]
 DN = {"aime": "AIME", "bird": "BIRD", "natplan": "NATURAL PLAN", "lcb": "LIVECODEBENCH", "livebench": "LIVEBENCH",
       "hover": "HOVER", "toolhop": "TOOLHOP", "hotpotqa": "HOTPOTQA", "gpqa": "GPQA", "ifbench": "IFBENCH",
@@ -195,6 +195,6 @@ rows.sort(key=lambda r: -r[5])
 pr = sum(c["program"] for c in dev) / len(dev)
 g = sum(c["gain_v11_pp"] for c in dev) / len(dev)
 rows.append(("ALL BENCHMARKS", None, None, pr, pr + g, g, True))
-draw(rows, "chart-dev", "DEVELOPMENT  ·  13 BENCHMARKS", None, ("PROGRAM", "PROGRAM + TRIBES"), None, (10, 10.6),
+draw(rows, "chart-dev", "DEVELOPMENT  ·  13 BENCHMARKS", None, ("PROGRAM", "PROGRAM + MORPHEN"), None, (10, 10.6),
      0.165, False, ns_note=False)
 print("dev", [(r[0], round(r[3], 1), round(r[4], 1), round(r[5], 1)) for r in rows])

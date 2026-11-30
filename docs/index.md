@@ -4,52 +4,54 @@ hide:
   - toc
 ---
 
-<h1 class="tb-sr">TRIBES</h1>
+<h1 class="tb-sr">MORPHEN</h1>
 
 <div class="tb-hero" markdown>
 
-![TRIBES](assets/lockup-light.png#only-light){ .tb-lockup }
-![TRIBES](assets/lockup-dark.png#only-dark){ .tb-lockup }
+![MORPHEN](assets/lockup-light.png#only-light){ .tb-lockup }
+![MORPHEN](assets/lockup-dark.png#only-dark){ .tb-lockup }
 
 <p class="tb-tagline">Inference-time answer selection for optimized DSPy programs</p>
 
 [Get started](guides/quickstart.md){ .md-button .md-button--primary }
 [Results](results.md){ .md-button }
-[GitHub](https://github.com/daglar-dragomirov/tribes){ .md-button }
+[GitHub](https://github.com/daglar-dragomirov/morphen){ .md-button }
 
 </div>
 
 <div class="tb-stats" markdown>
 <div class="tb-stat"><b>+43 pp</b><span>up to · AIME 2026</span></div>
 <div class="tb-stat"><b>−50 %</b><span>errors</span></div>
-<div class="tb-stat"><b>87.3 %</b><span>GEPA + TRIBES · GEPA 70.9 %</span></div>
+<div class="tb-stat"><b>87.3 %</b><span>GEPA + MORPHEN · GEPA 70.9 %</span></div>
 <div class="tb-stat"><b>0</b><span>extra optimization cost</span></div>
 </div>
 
-TRIBES is an inference-time layer for optimized DSPy programs. It keeps the program a prompt optimizer produced,
+MORPHEN is an inference-time layer for optimized DSPy programs. It keeps the program a prompt optimizer produced,
 adds a reviewer of its draft and an independent agent, picks one answer per input with a label-free rule, and switches
 itself off on any task where it is not at least as good as the program.
+
+MORPHEN was called TRIBES up to 1.2 (PyPI `tribes`); `Tribes` and `PeachTrees` still work as aliases of `Morphen`.
 
 
 === "GEPA"
 
-    ![GEPA vs GEPA + TRIBES](assets/chart-testc-gepa-light.png#only-light)
-    ![GEPA vs GEPA + TRIBES](assets/chart-testc-gepa-dark.png#only-dark)
+    ![GEPA vs GEPA + MORPHEN](assets/chart-testc-gepa-light.png#only-light)
+    ![GEPA vs GEPA + MORPHEN](assets/chart-testc-gepa-dark.png#only-dark)
 
 === "MIPROv2"
 
-    ![MIPROv2 vs MIPROv2 + TRIBES](assets/chart-testc-mipro-light.png#only-light)
-    ![MIPROv2 vs MIPROv2 + TRIBES](assets/chart-testc-mipro-dark.png#only-dark)
+    ![MIPROv2 vs MIPROv2 + MORPHEN](assets/chart-testc-mipro-light.png#only-light)
+    ![MIPROv2 vs MIPROv2 + MORPHEN](assets/chart-testc-mipro-dark.png#only-dark)
 
 === "SIMBA"
 
-    ![SIMBA vs SIMBA + TRIBES](assets/chart-testc-simba-light.png#only-light)
-    ![SIMBA vs SIMBA + TRIBES](assets/chart-testc-simba-dark.png#only-dark)
+    ![SIMBA vs SIMBA + MORPHEN](assets/chart-testc-simba-light.png#only-light)
+    ![SIMBA vs SIMBA + MORPHEN](assets/chart-testc-simba-dark.png#only-dark)
 
 === "Mean of the three"
 
-    ![program vs program + TRIBES](assets/chart-testc-light.png#only-light)
-    ![program vs program + TRIBES](assets/chart-testc-dark.png#only-dark)
+    ![program vs program + MORPHEN](assets/chart-testc-light.png#only-light)
+    ![program vs program + MORPHEN](assets/chart-testc-dark.png#only-dark)
 
 === "13 benchmarks (development)"
 
@@ -59,19 +61,19 @@ itself off on any task where it is not at least as good as the program.
 ## Get started
 
 ```bash
-pip install tribes
+pip install morphen
 ```
 
 === "GEPA"
 
     ```python
     import dspy
-    from tribes import Tribes
+    from morphen import Morphen
 
     dspy.configure(lm=dspy.LM("openrouter/z-ai/glm-5.3-flash"))
     program = dspy.GEPA(metric=metric, auto="medium").compile(student, trainset=train, valset=val)
 
-    pt = Tribes(program, examples=train).fit(train + val, metric)
+    pt = Morphen(program, examples=train).fit(train + val, metric)
     print(pt(question="...").answer)
     ```
 
@@ -80,7 +82,7 @@ pip install tribes
     ```python
     program = dspy.MIPROv2(metric=metric, auto="heavy").compile(student, trainset=train)
 
-    pt = Tribes(program, examples=train).fit(train + val, metric)
+    pt = Morphen(program, examples=train).fit(train + val, metric)
     ```
 
 === "SIMBA"
@@ -88,7 +90,7 @@ pip install tribes
     ```python
     program = dspy.SIMBA(metric=metric).compile(student, trainset=train)
 
-    pt = Tribes(program, examples=train).fit(train + val, metric)
+    pt = Morphen(program, examples=train).fit(train + val, metric)
     ```
 
 === "Any DSPy program"
@@ -96,7 +98,7 @@ pip install tribes
     ```python
     program = dspy.ChainOfThought("question -> answer")
 
-    pt = Tribes(program, mode="lite").fit(labeled, metric)
+    pt = Morphen(program, mode="lite").fit(labeled, metric)
     ```
 
 ## How it works
@@ -142,10 +144,10 @@ pip install tribes
 ## Citation
 
 ```bibtex
-@software{dragomirov2026tribes,
+@software{dragomirov2026morphen,
   author = {Dragomirov, Daglar},
-  title  = {TRIBES: Inference-time answer selection for optimized DSPy programs},
+  title  = {MORPHEN: Inference-time answer selection for optimized DSPy programs},
   year   = {2026},
-  url    = {https://github.com/daglar-dragomirov/tribes}
+  url    = {https://github.com/daglar-dragomirov/morphen}
 }
 ```
