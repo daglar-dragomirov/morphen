@@ -160,6 +160,66 @@ abstention check on ToolHop, the verifier on AIME, LiveBench and LiveCodeBench, 
 (every choice made on selection data). These numbers are post hoc; the per-cell audit and the frozen decisions are in
 `research/reports/FABLE-FREEZE-TESTB-20261120.md`.
 
+## Other task models: Claude Haiku 5.5 and GPT-6 Luna
+
+MORPHEN 1.2 with every role on another task model, over the same three optimizers. A small development run (30
+selection and 30 report items per cell, post hoc): it shows the trend, it is not a test.
+
+| task model | cells | program | **program + MORPHEN** | gain | cells below the program |
+|---|---|---|---|---|---|
+| Claude Haiku 5.5 | 29 | 78.8 | **85.2** | **+6.4 pp** | 3 |
+| GPT-6 Luna | 29 | 68.8 | **83.4** | **+14.7 pp** | 2 |
+
+=== "Claude Haiku 5.5"
+
+    ![Claude Haiku 5.5: program vs program + MORPHEN](assets/chart-xm-haiku-light.png#only-light)
+    ![Claude Haiku 5.5: program vs program + MORPHEN](assets/chart-xm-haiku-dark.png#only-dark)
+
+=== "GPT-6 Luna"
+
+    ![GPT-6 Luna: program vs program + MORPHEN](assets/chart-xm-luna-light.png#only-light)
+    ![GPT-6 Luna: program vs program + MORPHEN](assets/chart-xm-luna-dark.png#only-dark)
+
+**Claude Haiku 5.5**, gain in pp over each optimizer's own program:
+
+| benchmark | GEPA + MORPHEN | MIPROv2 + MORPHEN | SIMBA + MORPHEN |
+|---|---|---|---|
+| AIME 2026 | +6.7 | +20.0 | — |
+| BIRD | +16.7 | +10.0 | +26.7 |
+| NATURAL PLAN | +6.7 | +10.0 | +6.7 |
+| LiveCodeBench | +23.3 | +10.0 | — |
+| LiveBench | +9.3 | +3.2 | +12.2 |
+| ToolHop | +10.0 | +10.0 | −3.3 |
+| HoVer | −6.7 | 0.0 | — |
+| HotpotQA | 0.0 | +3.3 | — |
+| GPQA | 0.0 | +3.3 | +6.7 |
+| IFBench | −5.8 | +6.7 | 0.0 |
+| PUPA | — | 0.0 (off) | — |
+| BFCL | 0.0 (off) | 0.0 (off) | — |
+
+**GPT-6 Luna**:
+
+| benchmark | GEPA + MORPHEN | MIPROv2 + MORPHEN | SIMBA + MORPHEN |
+|---|---|---|---|
+| AIME 2026 | +63.3 | +76.7 | — |
+| BIRD | +16.6 | +23.4 | +33.3 |
+| NATURAL PLAN | +13.3 | +13.3 | +26.7 |
+| LiveCodeBench | +3.3 | +6.7 | — |
+| LiveBench | +10.0 | +15.0 | +19.1 |
+| ToolHop | +23.3 | +16.7 | +13.3 |
+| HoVer | +16.6 | −3.4 | — |
+| HotpotQA | +13.3 | excluded¹ | — |
+| GPQA | 0.0 | +6.6 | +3.3 |
+| IFBench | +7.7 | −0.3 | +7.8 |
+| PUPA | 0.0 (off) | 0.0 (off) | — |
+| BFCL | 0.0 (off) | 0.0 (off) | — |
+
+(off): the layer was switched off, MORPHEN = the program (BFCL: the layer has no usable output there; PUPA: a wiring
+problem in this run). —: not run (τ²-bench was not run at all; its episodes were too slow for the budget).
+¹ The optimized program scores 0 on this cell, so there is no fair baseline; it is left out of every mean.
+On AIME, Luna's program runs at a low reasoning effort and MORPHEN's agents at a high one (the 1.2 setting), so most of
+that gain is the agents thinking longer. Every number is in `research/results/crossmodel_dev.json`.
+
 ## FNXL (financial token labeling)
 
 GEPA vs GEPA + MORPHEN 1.0 on the FLARE FNXL test (318 sentences):

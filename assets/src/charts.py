@@ -198,3 +198,25 @@ rows.append(("ALL BENCHMARKS", None, None, pr, pr + g, g, True))
 draw(rows, "chart-dev", "DEVELOPMENT  ·  13 BENCHMARKS", None, ("PROGRAM", "PROGRAM + MORPHEN"), None, (10, 10.6),
      0.165, False, ns_note=False)
 print("dev", [(r[0], round(r[3], 1), round(r[4], 1), round(r[5], 1)) for r in rows])
+
+# other task models (development, post hoc): Claude Haiku 5.5 and GPT-6 Luna, per benchmark, mean over the optimizers
+xmd = json.load(open(SRC.parent / "crossmodel_dev.json"))
+drop = {(e["bench"], e["model"], e["opt"]) for e in xmd.get("excluded", [])}
+xm = [c for c in xmd["cells"] if (c["bench"], c["model"], c["opt"]) not in drop]
+XN = {"aime": "AIME 2026", "bird": "BIRD", "natplan": "NATURAL PLAN", "lcb": "LIVECODEBENCH", "livebench": "LIVEBENCH",
+      "hover": "HOVER", "toolhop": "TOOLHOP", "hotpotqa": "HOTPOTQA", "gpqa": "GPQA", "ifbench": "IFBENCH", "pupa": "PUPA",
+      "bfcl": "BFCL"}
+for m, lab in (("haiku", "CLAUDE HAIKU 5.5"), ("luna", "GPT-6 LUNA")):
+    cs = [c for c in xm if c["model"] == m]
+    rows = []
+    for ds, name in XN.items():
+        b = [c for c in cs if c["bench"] == ds]
+        if b:
+            pr, tr = sum(c["program"] for c in b) / len(b), sum(c["tribes"] for c in b) / len(b)
+            rows.append((name, None, None, pr, tr, tr - pr, tr - pr >= 0.05))
+    rows.sort(key=lambda r: -r[5])
+    pr, tr = sum(c["program"] for c in cs) / len(cs), sum(c["tribes"] for c in cs) / len(cs)
+    rows.append(("ALL BENCHMARKS", None, None, pr, tr, tr - pr, True))
+    draw(rows, f"chart-xm-{m}", f"{lab}  ·  DEVELOPMENT", None, ("PROGRAM", "PROGRAM + MORPHEN"), None, (10, 10.0),
+         0.165, False, ns_note=False)
+    print(m, [(r[0], round(r[3], 1), round(r[4], 1), round(r[5], 1)) for r in rows])

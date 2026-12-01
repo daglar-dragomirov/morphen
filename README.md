@@ -205,6 +205,36 @@ Measured while the method was being built, so read it as an upper bound; the tes
   </picture>
 </p>
 
+### Other task models: Claude Haiku 5.5 and GPT-6 Luna
+
+The same MORPHEN 1.2 on two more task models, every role on that model, over GEPA, MIPROv2 and SIMBA (a small
+development run: 30 selection and 30 report items per cell, post hoc; read it as a trend, not a test):
+
+| task model | cells | program | **program + MORPHEN** | gain | cells below the program |
+|---|---|---|---|---|---|
+| Claude Haiku 5.5 | 29 | 78.8 | **85.2** | **+6.4 pp** | 3 |
+| GPT-6 Luna | 29 | 68.8 | **83.4** | **+14.7 pp** | 2 |
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/chart-xm-haiku-dark.png">
+    <img src="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/chart-xm-haiku-light.png" alt="Claude Haiku 5.5: the program (grey) and the program with MORPHEN (red), mean over the optimizers" width="820">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/chart-xm-luna-dark.png">
+    <img src="https://raw.githubusercontent.com/daglar-dragomirov/morphen/main/assets/chart-xm-luna-light.png" alt="GPT-6 Luna: the program (grey) and the program with MORPHEN (red), mean over the optimizers" width="820">
+  </picture>
+</p>
+
+On AIME, Luna's program runs at a low reasoning effort and MORPHEN's agents at a high one (the 1.2 setting), so most
+of that gain is the agents thinking longer. BFCL and PUPA ran with the layer switched off (MORPHEN = the program);
+τ²-bench was not run; one Luna cell (HotpotQA, MIPROv2) is left out because its optimized program scores 0. Per cell:
+[Other task models](https://daglar-dragomirov.github.io/morphen/results/#other-task-models-claude-haiku-55-and-gpt-6-luna)
+and `research/results/crossmodel_dev.json`.
+
 ### Every number
 
 **At a glance**
