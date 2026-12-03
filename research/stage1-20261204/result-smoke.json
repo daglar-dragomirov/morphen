@@ -1,0 +1,175 @@
+{
+ "mode": "smoke",
+ "cells": {
+  "ptnp": {
+   "status": "ok",
+   "n": 2,
+   "usd_per_item_marginal": {
+    "rigid_sc1": 0.000164,
+    "rigid_sc2": 0.0001805,
+    "rigid_sc3": 0.0001476
+   },
+   "stock_usd": 0.000984,
+   "complete": true,
+   "dead_rows": {
+    "rigid_sc1": 0,
+    "rigid_sc2": 0,
+    "rigid_sc3": 0
+   }
+  },
+  "j6g": {
+   "status": "ok",
+   "n": 2,
+   "usd_per_item_marginal": {
+    "rigid_sc1": 0.0016221,
+    "rigid_sc2": 0.0021437,
+    "rigid_sc3": 0.0005511
+   },
+   "stock_usd": 0.008634,
+   "complete": true,
+   "dead_rows": {
+    "rigid_sc1": 0,
+    "rigid_sc2": 0,
+    "rigid_sc3": 0
+   }
+  },
+  "j6a": {
+   "status": "ok",
+   "n": 2,
+   "usd_per_item_marginal": {
+    "rigid_sc1": 0.0029119,
+    "rigid_sc2": 0.0050266,
+    "rigid_sc3": 0.0029127
+   },
+   "stock_usd": 0.021702,
+   "complete": true,
+   "dead_rows": {
+    "rigid_sc1": 0,
+    "rigid_sc2": 0,
+    "rigid_sc3": 0
+   }
+  }
+ },
+ "per_benchmark": {
+  "aime": {
+   "cells": [
+    "gepa:aime"
+   ],
+   "n_item_cells": 2,
+   "one_acc": 50.0,
+   "sc3_acc": 100.0,
+   "ctrl_testc_acc": 100.0,
+   "v12_testc_acc": 100.0,
+   "prog_testc_acc": 100.0,
+   "sc3_minus_one": {
+    "mean_pp": 50.0,
+    "ci95_pp": [
+     0.0,
+     100.0
+    ]
+   },
+   "v12_minus_ctrl": {
+    "mean_pp": 0.0,
+    "ci95_pp": [
+     0.0,
+     0.0
+    ]
+   },
+   "D": {
+    "mean_pp": -50.0,
+    "ci95_pp": [
+     -100.0,
+     0.0
+    ]
+   },
+   "sc3_minus_ctrl_testc": {
+    "mean_pp": 0.0,
+    "ci95_pp": [
+     0.0,
+     0.0
+    ]
+   },
+   "claim_layer_gain_exceeds_sc": false
+  },
+  "natplan": {
+   "cells": [
+    "gepa:natplan"
+   ],
+   "n_item_cells": 2,
+   "one_acc": 100.0,
+   "sc3_acc": 100.0,
+   "ctrl_testc_acc": 100.0,
+   "v12_testc_acc": 100.0,
+   "prog_testc_acc": 100.0,
+   "sc3_minus_one": {
+    "mean_pp": 0.0,
+    "ci95_pp": [
+     0.0,
+     0.0
+    ]
+   },
+   "v12_minus_ctrl": {
+    "mean_pp": 0.0,
+    "ci95_pp": [
+     0.0,
+     0.0
+    ]
+   },
+   "D": {
+    "mean_pp": 0.0,
+    "ci95_pp": [
+     0.0,
+     0.0
+    ]
+   },
+   "sc3_minus_ctrl_testc": {
+    "mean_pp": 0.0,
+    "ci95_pp": [
+     0.0,
+     0.0
+    ]
+   },
+   "claim_layer_gain_exceeds_sc": false
+  },
+  "gpqa": {
+   "cells": [
+    "gepa:gpqa"
+   ],
+   "n_item_cells": 2,
+   "one_acc": 100.0,
+   "sc3_acc": 100.0,
+   "ctrl_testc_acc": 100.0,
+   "v12_testc_acc": 100.0,
+   "prog_testc_acc": 50.0,
+   "sc3_minus_one": {
+    "mean_pp": 0.0,
+    "ci95_pp": [
+     0.0,
+     0.0
+    ]
+   },
+   "v12_minus_ctrl": {
+    "mean_pp": 0.0,
+    "ci95_pp": [
+     0.0,
+     0.0
+    ]
+   },
+   "D": {
+    "mean_pp": 0.0,
+    "ci95_pp": [
+     0.0,
+     0.0
+    ]
+   },
+   "sc3_minus_ctrl_testc": {
+    "mean_pp": 0.0,
+    "ci95_pp": [
+     0.0,
+     0.0
+    ]
+   },
+   "claim_layer_gain_exceeds_sc": false
+  }
+ }
+}
