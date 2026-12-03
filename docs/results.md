@@ -72,7 +72,7 @@ settings and the analysis were pre-registered before any model saw the items, an
 
 Every pre-registered claim holds, in order: 1.2 beats the program (+14.3, p = 0.0001); 1.2 beats 1.1 on the same items
 (**+2.8** [+1.3, +4.3]); and 1.2 beats the program run at the same high reasoning effort (**+6.4** [+4.3, +8.5]), so
-the gain is the layer, not just more thinking: on HoVer, ToolHop and BIRD that compute-matched control gains under two
+the gain is the layer, not just more thinking: on HoVer, ToolHop and BIRD that effort-matched control (2.75× the program; 1.2 costs 7.7×) gains under two
 points. The exception, reported as is: on GPQA-extended (+14.4) and IFBench (+4.1) the program at high effort alone
 beats 1.2, whose program form keeps the task model's effort; those two reward thinking more than extra forms.
 

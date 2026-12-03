@@ -3,7 +3,7 @@
 | | `lite` | `full` |
 |---|---|---|
 | runs per input | reviewer (whose draft is one program run) | program + reviewer; agent only on disagreement |
-| inference cost | about 2.6× the program | about 4.6× the program |
+| inference cost (1.1 forms, development) | about 2.6× the program | about 4.6× the program; 7.7× with 1.2's high-effort agents (TEST-C) |
 | development gain, 1.1 (36 cells, post hoc) | +10.1 pp | +11.8 pp (with the verifier) |
 | development gain, 1.0 (36 cells, post hoc) | +8.9 pp | +9.5 pp |
 | sealed-test gain (15 cells) | +7.1 pp | not measured |

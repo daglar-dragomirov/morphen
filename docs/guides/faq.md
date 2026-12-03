@@ -16,9 +16,10 @@
     environment (container, VM, no credentials in the environment).
 
 ??? question "How much does it cost?"
-    About 2.6× the program's inference cost in `lite` mode and 4.6× in `full` mode with the agents on the task model
-    (1.1); with `agent_lm` at a higher reasoning effort (1.2) the agents cost more. Nothing at optimization time. `fit`
-    runs the forms once on your selection data.
+    With the agents on the task model (1.1): about 2.6× the program's inference cost in `lite` mode and 4.6× in `full`
+    mode on development data, and 3.0× measured on the fresh test TEST-C. With `agent_lm` at reasoning effort high (1.2)
+    it is 7.7× on TEST-C, ranging from 3× (IFBench) to 43× (GPQA). Nothing at optimization time. `fit` runs the forms
+    once on your selection data.
 
 ??? question "Which numbers should I quote?"
     The tests, never the development table. Each version was frozen before its test was opened: 1.0 on the sealed test

@@ -38,7 +38,7 @@ reported; no task decision changed.
 - **Statistics.** Paired per-item differences; 95 % bootstrap intervals clustered by problem where items repeat.
 - **Failures.** An output that could not be parsed was re-run with step-level retries in every arm, the program included,
   before the final numbers.
-- **Cost accounting.** Every model call is priced; MORPHEN costs about 2.6× (lite) to 4.6× (full) the program.
+- **Cost accounting.** Every model call is priced; MORPHEN 1.1 costs about 2.6× (lite) to 4.6× (full) the program on development data; 1.2 with high-effort agents costs 7.7× on TEST-C.
 
 ## Why test is lower than development
 
