@@ -1,0 +1,689 @@
+{
+ "switch": {
+  "gepa:aime": {
+   "n": 36,
+   "gain_pp": 31.23015873015873,
+   "se_pp": 8.603587897591769,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "gepa:bird": {
+   "n": 36,
+   "gain_pp": 33.666666666666664,
+   "se_pp": 8.601075015866995,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "gepa:gpqa": {
+   "n": 36,
+   "gain_pp": 19.74206349206349,
+   "se_pp": 6.427661138254271,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "gepa:hover": {
+   "n": 36,
+   "gain_pp": 12.97777777777778,
+   "se_pp": 5.007770881194749,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "gepa:ifbench": {
+   "n": 31,
+   "gain_pp": 2.6010101010101008,
+   "se_pp": 1.7251774564025657,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "gepa:livebench": {
+   "n": 36,
+   "gain_pp": 15.865038387876629,
+   "se_pp": 5.493143362481701,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "gepa:natplan": {
+   "n": 34,
+   "gain_pp": 19.0,
+   "se_pp": 6.731564724220042,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "gepa:toolhop": {
+   "n": 36,
+   "gain_pp": 21.883928571428573,
+   "se_pp": 7.200478396335483,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "mipro:aime": {
+   "n": 36,
+   "gain_pp": 31.785714285714285,
+   "se_pp": 8.91758977233383,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "mipro:bird": {
+   "n": 36,
+   "gain_pp": 23.732142857142858,
+   "se_pp": 7.605340556910921,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "mipro:gpqa": {
+   "n": 36,
+   "gain_pp": 1.4947089947089942,
+   "se_pp": 10.612097895248645,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "mipro:hover": {
+   "n": 36,
+   "gain_pp": 19.91111111111111,
+   "se_pp": 6.527929972996469,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "mipro:ifbench": {
+   "n": 31,
+   "gain_pp": 0.0,
+   "se_pp": 0.0,
+   "use_12forms": true,
+   "frozen": false,
+   "changed": true,
+   "testc_post_hoc": {
+    "cell_new": {
+     "cells": 1,
+     "mean_pp": 4.33,
+     "ci95_pp": [
+      0.0,
+      9.33
+     ]
+    },
+    "cell_frozen": {
+     "cells": 1,
+     "mean_pp": 0.0,
+     "ci95_pp": [
+      0.0,
+      0.0
+     ]
+    },
+    "bench_new_pp": 4.133333333333334,
+    "bench_frozen_pp": 2.688888888888889
+   }
+  },
+  "mipro:livebench": {
+   "n": 36,
+   "gain_pp": 10.988866852199774,
+   "se_pp": 4.528700628535333,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "mipro:natplan": {
+   "n": 32,
+   "gain_pp": 20.0,
+   "se_pp": 7.153493770059466,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "mipro:toolhop": {
+   "n": 36,
+   "gain_pp": 6.0,
+   "se_pp": 3.2043484740048394,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "simba:aime": {
+   "n": 36,
+   "gain_pp": 36.43539467068879,
+   "se_pp": 9.770009077889672,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "simba:bird": {
+   "n": 36,
+   "gain_pp": 22.285714285714285,
+   "se_pp": 7.473981150346522,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "simba:gpqa": {
+   "n": 36,
+   "gain_pp": 21.48148148148148,
+   "se_pp": 6.81492932449867,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "simba:hover": {
+   "n": 36,
+   "gain_pp": 26.977777777777778,
+   "se_pp": 7.763563522567192,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "simba:ifbench": {
+   "n": 31,
+   "gain_pp": 2.3290598290598292,
+   "se_pp": 1.4821029225621387,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "simba:livebench": {
+   "n": 36,
+   "gain_pp": 17.00037565740045,
+   "se_pp": 5.768985950484505,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "simba:natplan": {
+   "n": 35,
+   "gain_pp": 19.0,
+   "se_pp": 6.665765625383855,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  },
+  "simba:toolhop": {
+   "n": 36,
+   "gain_pp": 7.866666666666668,
+   "se_pp": 3.7659224684126515,
+   "use_12forms": true,
+   "frozen": true,
+   "changed": false
+  }
+ },
+ "lazy": {
+  "TEST-C 1.2 forms": {
+   "aime": {
+    "cells": {
+     "gepa:aime": {
+      "n": 30,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:aime": {
+      "n": 30,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:aime": {
+      "n": 30,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   },
+   "bird": {
+    "cells": {
+     "gepa:bird": {
+      "n": 100,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:bird": {
+      "n": 100,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:bird": {
+      "n": 100,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   },
+   "gpqa": {
+    "cells": {
+     "gepa:gpqa": {
+      "n": 33,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:gpqa": {
+      "n": 33,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:gpqa": {
+      "n": 32,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   },
+   "ifbench": {
+    "cells": {
+     "gepa:ifbench": {
+      "n": 50,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:ifbench": {
+      "n": 50,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:ifbench": {
+      "n": 50,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   },
+   "natplan": {
+    "cells": {
+     "gepa:natplan": {
+      "n": 50,
+      "items_differ": 1,
+      "pp": -2.0
+     },
+     "mipro:natplan": {
+      "n": 50,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:natplan": {
+      "n": 50,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": -0.6666666666666666,
+    "items_differ": 1
+   },
+   "toolhop": {
+    "cells": {
+     "gepa:toolhop": {
+      "n": 99,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:toolhop": {
+      "n": 98,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:toolhop": {
+      "n": 98,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   }
+  },
+  "1.1-form P+F rows": {
+   "aime": {
+    "cells": {
+     "gepa:aime": {
+      "n": 90,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:aime": {
+      "n": 90,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:aime": {
+      "n": 90,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   },
+   "bird": {
+    "cells": {
+     "gepa:bird": {
+      "n": 100,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:bird": {
+      "n": 100,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:bird": {
+      "n": 100,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   },
+   "gpqa": {
+    "cells": {
+     "gepa:gpqa": {
+      "n": 90,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:gpqa": {
+      "n": 90,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:gpqa": {
+      "n": 90,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   },
+   "hotpotqa": {
+    "cells": {
+     "gepa:hotpotqa": {
+      "n": 450,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:hotpotqa": {
+      "n": 450,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:hotpotqa": {
+      "n": 450,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   },
+   "ifbench": {
+    "cells": {
+     "gepa:ifbench": {
+      "n": 600,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:ifbench": {
+      "n": 600,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:ifbench": {
+      "n": 600,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   },
+   "livebench": {
+    "cells": {
+     "gepa:livebench": {
+      "n": 242,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:livebench": {
+      "n": 242,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:livebench": {
+      "n": 242,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   },
+   "natplan": {
+    "cells": {
+     "gepa:natplan": {
+      "n": 100,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:natplan": {
+      "n": 100,
+      "items_differ": 2,
+      "pp": -2.0
+     },
+     "simba:natplan": {
+      "n": 100,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": -0.6666666666666666,
+    "items_differ": 2
+   },
+   "toolhop": {
+    "cells": {
+     "gepa:toolhop": {
+      "n": 100,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:toolhop": {
+      "n": 100,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:toolhop": {
+      "n": 100,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   }
+  },
+  "1.1-form DEV rows": {
+   "aime": {
+    "cells": {
+     "gepa:aime": {
+      "n": 150,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:aime": {
+      "n": 150,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:aime": {
+      "n": 150,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   },
+   "bird": {
+    "cells": {
+     "gepa:bird": {
+      "n": 200,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:bird": {
+      "n": 200,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:bird": {
+      "n": 200,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   },
+   "gpqa": {
+    "cells": {
+     "gepa:gpqa": {
+      "n": 118,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:gpqa": {
+      "n": 118,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:gpqa": {
+      "n": 118,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   },
+   "hotpotqa": {
+    "cells": {
+     "gepa:hotpotqa": {
+      "n": 300,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:hotpotqa": {
+      "n": 300,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:hotpotqa": {
+      "n": 300,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   },
+   "ifbench": {
+    "cells": {
+     "gepa:ifbench": {
+      "n": 300,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:ifbench": {
+      "n": 300,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:ifbench": {
+      "n": 300,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   },
+   "livebench": {
+    "cells": {
+     "gepa:livebench": {
+      "n": 126,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:livebench": {
+      "n": 126,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:livebench": {
+      "n": 126,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   },
+   "natplan": {
+    "cells": {
+     "gepa:natplan": {
+      "n": 200,
+      "items_differ": 1,
+      "pp": -0.5
+     },
+     "mipro:natplan": {
+      "n": 200,
+      "items_differ": 1,
+      "pp": -0.5
+     },
+     "simba:natplan": {
+      "n": 200,
+      "items_differ": 2,
+      "pp": -1.0
+     }
+    },
+    "pp_mean": -0.6666666666666666,
+    "items_differ": 4
+   },
+   "toolhop": {
+    "cells": {
+     "gepa:toolhop": {
+      "n": 200,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "mipro:toolhop": {
+      "n": 200,
+      "items_differ": 0,
+      "pp": 0.0
+     },
+     "simba:toolhop": {
+      "n": 200,
+      "items_differ": 0,
+      "pp": 0.0
+     }
+    },
+    "pp_mean": 0.0,
+    "items_differ": 0
+   }
+  }
+ },
+ "changed_cells": [
+  "mipro:ifbench"
+ ]
+}

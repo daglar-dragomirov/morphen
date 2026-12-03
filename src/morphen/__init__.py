@@ -5,7 +5,7 @@ ReAct agent are added, and a label-free rule picks one output per input. An evid
 contested inputs. A task-level non-inferiority test on labeled selection data switches the layer off where it does not
 help, so the program is never replaced by something worse on that data.
 """
-__version__ = "1.3.0"
+__version__ = "1.3.1"
 
 from . import tasks  # noqa: E402
 from .callbacks import Callback, JSONLCallback, LoggingCallback  # noqa: E402
@@ -18,6 +18,7 @@ from .forms import Assembled, Liquid, run_python, steps  # noqa: E402
 from .replay import replay, replay_protocol  # noqa: E402
 from .select import (  # noqa: E402
     FORMS,
+    certified,
     contested,
     do_no_harm,
     explain_pick,
@@ -39,5 +40,6 @@ __all__ = ["Morphen", "Tribes", "PeachTrees", "Selection", "Task", "tasks", "Ver
            "Liquid",
            "run_python", "steps", "Callback", "LoggingCallback", "JSONLCallback", "Ledger", "current_inputs",
            "item_context", "item_tool", "replay", "replay_protocol", "FORMS", "pick", "explain_pick", "contested",
-           "survivors", "non_inferior", "do_no_harm", "non_inferiority", "task_switch", "switch_power", "paired_stats",
+           "survivors", "non_inferior", "do_no_harm", "certified",
+           "non_inferiority", "task_switch", "switch_power", "paired_stats",
            "text_key"]

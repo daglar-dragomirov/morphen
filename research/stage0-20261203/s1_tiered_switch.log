@@ -1,0 +1,76 @@
+Decisions on selection data (certified at delta; primary order | P(cert) over 200 orders)
+cell             P+F n P+F gain  cert d5     P | d2 if n>=150 | 1.2 screen (w)     P | frozen use12
+gepa:aime           90    +26.7     True  1.00 |         True |           True  1.00 | True
+gepa:bird          100    +13.0     True  1.00 |         True |           True  1.00 | True
+gepa:gpqa           90     +7.8     True  0.59 |         True |           True  1.00 | True
+gepa:hover         450    +16.0     True  1.00 |         True |           True  1.00 | True
+gepa:ifbench       600     +0.5     True  1.00 |         True |          False  0.00 | True
+gepa:natplan       100    +16.0     True  1.00 |         True |           True  1.00 | True
+gepa:toolhop       100     +9.0     True  1.00 |         True |          False  0.00 | True
+mipro:aime          90    +22.2     True  1.00 |         True |           True  1.00 | True
+mipro:bird         100    +20.0     True  1.00 |         True |          False  0.38 | True
+mipro:gpqa          90     +7.8     True  1.00 |         True |          False  0.00 | True
+mipro:hover        450    +12.2     True  1.00 |         True |          False  0.00 | True
+mipro:ifbench      600     -2.3    False  0.53 |        False |          False  0.00 | False
+mipro:natplan      100    +18.0     True  1.00 |         True |           True  1.00 | True
+mipro:toolhop      100     +6.0     True  1.00 |         True |          False  0.00 | True
+simba:aime          90    +33.3     True  1.00 |         True |           True  1.00 | True
+simba:bird         100    +15.0     True  1.00 |         True |           True  1.00 | True
+simba:gpqa          90    +10.0     True  1.00 |         True |           True  1.00 | True
+simba:hover        450    +15.3     True  1.00 |         True |           True  1.00 | True
+simba:ifbench      600     +0.3     True  1.00 |         True |          False  0.00 | True
+simba:natplan      100    +19.0     True  1.00 |         True |           True  1.00 | True
+simba:toolhop      100     +4.0     True  1.00 |         True |          False  0.00 | True
+
+TEST-C, mean over 21 cells (registered bootstrap): frozen 1.2 - program +14.32 [+11.92, +16.76]; two-vote everywhere - program +10.68 [+8.47, +12.96]
+  tiered[pf11_d5               ] - program +14.32 [+11.92, +16.76] | - frozen 1.2 +0.00 [+0.00, +0.00] | worst cell lower bound mipro:gpqa -9.1 | within 1 pp: True; no LB < -5: False -> optional mode
+  tiered[pf11_d5:expected      ] - program +14.43 [+12.03, +16.84] | - frozen 1.2 +0.11 [-0.09, +0.32] | worst cell lower bound mipro:gpqa -9.1 | within 1 pp: True; no LB < -5: False -> optional mode
+  tiered[pf11_d2big            ] - program +14.32 [+11.92, +16.76] | - frozen 1.2 +0.00 [+0.00, +0.00] | worst cell lower bound mipro:gpqa -9.1 | within 1 pp: True; no LB < -5: False -> optional mode
+  tiered[pf11_d2big:expected   ] - program +14.32 [+11.93, +16.73] | - frozen 1.2 +0.00 [-0.17, +0.18] | worst cell lower bound mipro:gpqa -9.1 | within 1 pp: True; no LB < -5: False -> optional mode
+  tiered[pf12w_d5              ] - program +12.84 [+10.52, +15.15] | - frozen 1.2 -1.48 [-2.19, -0.78] | worst cell lower bound mipro:gpqa -3.0 | within 1 pp: False; no LB < -5: True -> optional mode
+  tiered[pf12w_d5:expected     ] - program +12.87 [+10.55, +15.19] | - frozen 1.2 -1.45 [-2.15, -0.75] | worst cell lower bound mipro:gpqa -3.0 | within 1 pp: False; no LB < -5: True -> optional mode
+
+per cell (primary decision pf11_d5): tiered - program [95 %]  | frozen 1.2 - program
+  gepa:aime        rule     +36.67 [+20.00, +53.33]    | +36.67 [+20.00, +53.33]
+  gepa:bird        rule     +5.00 [-1.00, +12.00]      | +5.00 [-1.00, +12.00]
+  gepa:gpqa        rule     +12.12 [+0.00, +27.27]     | +12.12 [+0.00, +27.27]
+  gepa:hover       rule     +23.00 [+15.00, +31.00]    | +23.00 [+15.00, +31.00]
+  gepa:ifbench     rule     +7.73 [+1.07, +15.47]      | +7.73 [+1.07, +15.47]
+  gepa:natplan     rule     +18.00 [+8.00, +30.00]     | +18.00 [+8.00, +30.00]
+  gepa:toolhop     rule     +12.12 [+5.05, +20.20]     | +12.12 [+5.05, +20.20]
+  mipro:aime       rule     +43.33 [+26.67, +60.00]    | +43.33 [+26.67, +60.00]
+  mipro:bird       rule     +5.00 [-1.00, +11.00]      | +5.00 [-1.00, +11.00]
+  mipro:gpqa       rule     +6.06 [-9.09, +21.21]      | +6.06 [-9.09, +21.21]
+  mipro:hover      rule     +19.00 [+12.00, +27.00]    | +19.00 [+12.00, +27.00]
+  mipro:ifbench    two-vote +0.00 [+0.00, +0.00]       | +0.00 [+0.00, +0.00]
+  mipro:natplan    rule     +22.00 [+12.00, +34.00]    | +22.00 [+12.00, +34.00]
+  mipro:toolhop    rule     +6.12 [+0.00, +12.24]      | +6.12 [+0.00, +12.24]
+  simba:aime       rule     +26.67 [+13.33, +43.33]    | +26.67 [+13.33, +43.33]
+  simba:bird       rule     +4.00 [-1.00, +10.00]      | +4.00 [-1.00, +10.00]
+  simba:gpqa       rule     +9.38 [+0.00, +21.88]      | +9.38 [+0.00, +21.88]
+  simba:hover      rule     +19.00 [+11.00, +27.00]    | +19.00 [+11.00, +27.00]
+  simba:ifbench    rule     +0.33 [-5.00, +6.33]       | +0.33 [-5.00, +6.33]
+  simba:natplan    rule     +18.00 [+8.00, +30.00]     | +18.00 [+8.00, +30.00]
+  simba:toolhop    rule     +7.14 [+1.02, +14.29]      | +7.14 [+1.02, +14.29]
+
+TEST-B (1.1 forms, 15 cells): frozen 1.1 - program +4.73 [+3.60, +5.89]; tiered - program +4.73 [+3.60, +5.89]; tiered - frozen +0.00 [+0.00, +0.00]; worst cell LB -5.0; uncertified: 
+
+Mirror test on 1.2 rows: P(a truly harmful layer is deployed), by true harm (pp)
+  screen_weighted  n= 30 dnh      [0,2): 0.78 (1)  [2,5): 0.60 (2)  [5,10): 0.37 (2)  [10,20): 0.03 (5)  [20,101): 0.01 (10)
+  screen_weighted  n= 30 cert_d5  [0,2): 0.01 (1)  [2,5): 0.00 (2)  [5,10): 0.00 (2)  [10,20): 0.00 (5)  [20,101): 0.00 (10)
+  screen_weighted  n= 60 dnh      [0,2): 0.80 (1)  [2,5): 0.40 (2)  [5,10): 0.08 (2)  [10,20): 0.00 (5)  [20,101): 0.00 (10)
+  screen_weighted  n= 60 cert_d5  [0,2): 0.05 (1)  [2,5): 0.00 (2)  [5,10): 0.00 (2)  [10,20): 0.00 (5)  [20,101): 0.00 (10)
+  screen_weighted  n=100 dnh      [0,2): 0.74 (1)  [2,5): 0.26 (2)  [5,10): 0.01 (2)  [10,20): 0.00 (5)  [20,101): 0.00 (10)
+  screen_weighted  n=100 cert_d5  [0,2): 0.08 (1)  [2,5): 0.03 (2)  [5,10): 0.00 (2)  [10,20): 0.00 (5)  [20,101): 0.00 (10)
+  screen_weighted  n=200 dnh      [0,2): 0.72 (1)  [2,5): 0.10 (2)  [5,10): 0.00 (2)  [10,20): 0.00 (5)  [20,101): 0.00 (10)
+  screen_weighted  n=200 cert_d5  [0,2): 0.12 (1)  [2,5): 0.33 (2)  [5,10): 0.00 (2)  [10,20): 0.00 (5)  [20,101): 0.00 (10)
+  testc            n= 30 dnh      [0,2): 0.83 (1)  [2,5): 0.54 (2)  [5,10): 0.45 (7)  [10,20): 0.10 (6)  [20,101): 0.00 (5)
+  testc            n= 30 cert_d5  [0,2): 0.00 (1)  [2,5): 0.00 (2)  [5,10): 0.00 (7)  [10,20): 0.00 (6)  [20,101): 0.00 (5)
+  testc            n= 60 dnh      [0,2): 0.81 (1)  [2,5): 0.33 (2)  [5,10): 0.29 (7)  [10,20): 0.02 (6)  [20,101): 0.00 (5)
+  testc            n= 60 cert_d5  [0,2): 0.04 (1)  [2,5): 0.01 (2)  [5,10): 0.00 (7)  [10,20): 0.00 (6)  [20,101): 0.00 (5)
+  testc            n=100 dnh      [0,2): 0.82 (1)  [2,5): 0.20 (2)  [5,10): 0.19 (7)  [10,20): 0.00 (6)  [20,101): 0.00 (5)
+  testc            n=100 cert_d5  [0,2): 0.28 (1)  [2,5): 0.02 (2)  [5,10): 0.01 (7)  [10,20): 0.00 (6)  [20,101): 0.00 (5)
+  testc            n=200 dnh      [0,2): 0.79 (1)  [2,5): 0.07 (2)  [5,10): 0.06 (7)  [10,20): 0.00 (6)  [20,101): 0.00 (5)
+  testc            n=200 cert_d5  [0,2): 0.66 (1)  [2,5): 0.04 (2)  [5,10): 0.01 (7)  [10,20): 0.00 (6)  [20,101): 0.00 (5)
+
+VERDICT (fixed rule, primary decision on the 1.1-form P+F rows, delta 5 pp): tiered +14.32 vs frozen +14.32 (within 1.0 pp: True); every cell LB >= -5 pp: False  ->  reported as an optional mode with its price

@@ -3,7 +3,7 @@ import pytest
 from conftest import FakeForm, examples
 
 from morphen import tasks
-from morphen.tasks import is_refusal, vote_merge
+from morphen.tasks import is_refusal, monotone_merge, vote_merge
 
 
 def P(answer):
@@ -18,15 +18,28 @@ def test_vote_merge_orders_by_support_then_rank():
 
 
 def test_doc_set_merges_within_the_programs_budget():
-    combine = tasks.doc_set("answer", cap="program").combine
+    combine = tasks.doc_set("answer", cap="program", monotone=False).combine
     preds = {"rigid": P("Paris\nBerlin\nRome"), "assembled": P("Berlin\nMadrid\nOslo"), "liquid": P("Lisbon\nBerlin")}
     out = combine(preds, {}).answer.split("\n")
     assert len(out) == 3 and out[0] == "Berlin"
-    unc = tasks.doc_set("answer", cap=None).combine(preds, {}).answer.split("\n")
+    unc = tasks.doc_set("answer", cap=None, monotone=False).combine(preds, {}).answer.split("\n")
     assert set(unc) == {"Paris", "Berlin", "Rome", "Madrid", "Oslo", "Lisbon"}
-    lst = tasks.doc_set("answer", cap="program").combine({"rigid": P(["a", "b"]), "liquid": P(["b", "c"])}, {})
+    plain = tasks.doc_set("answer", cap="program", monotone=False)
+    lst = plain.combine({"rigid": P(["a", "b"]), "liquid": P(["b", "c"])}, {})
     assert lst.answer == ["b", "a"]
     assert tasks.doc_set("answer").combine({"rigid": P("")}, {}) is None
+
+
+def test_monotone_merge_never_drops_a_program_item():
+    lists = {"assembled": ["a", "b", "c"], "rigid": ["d", "b"], "liquid": ["e", "b", "a"]}
+    assert monotone_merge(lists, cap=3) == ["d", "b", "a"]  # program items first, then the vote order
+    assert monotone_merge(lists, cap=1) == ["d", "b"]  # the budget never cuts the program's own items
+    assert monotone_merge({"assembled": ["x"]}, cap=2) == ["x"]
+    preds = {"rigid": P("Paris\nBerlin\nRome"), "assembled": P("Berlin\nMadrid\nOslo"), "liquid": P("Lisbon\nBerlin")}
+    out = tasks.doc_set("answer", cap="program").combine(preds, {}).answer.split("\n")
+    assert out == ["Paris", "Berlin", "Rome"]  # budget = the program's count: nothing to add
+    out = tasks.doc_set("answer", cap=5).combine(preds, {}).answer.split("\n")
+    assert out[:3] == ["Paris", "Berlin", "Rome"] and len(out) == 5
 
 
 def test_merge_in_the_pipeline_and_in_fit(make_pt):

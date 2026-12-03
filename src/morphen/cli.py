@@ -97,7 +97,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("path")
     r.add_argument("--mode", choices=["full", "lite", "both"], default="full")
     r.add_argument("--z", type=float, default=None, help="default: 1.0 (do_no_harm) or 1.645 (non_inferiority)")
-    r.add_argument("--switch", choices=["do_no_harm", "non_inferiority"], default="do_no_harm")
+    r.add_argument("--switch", choices=["do_no_harm", "non_inferiority", "certified"], default="do_no_harm")
     r.add_argument("--margin", type=float, default=0.02, help="non-inferiority margin (score units)")
     r.add_argument("--no-checks", action="store_true", help="ignore saved checker results")
     r.add_argument("--no-verifier", action="store_true", help="ignore saved verifier choices")

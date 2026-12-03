@@ -1,0 +1,162 @@
+{
+ "all 21 cells: 1.2 - agent12": {
+  "cells": 21,
+  "mean_pp": 1.95,
+  "ci95_pp": [
+   0.39,
+   3.5
+  ]
+ },
+ "all 21 cells: 1.2 - reviewer12": {
+  "cells": 21,
+  "mean_pp": 1.94,
+  "ci95_pp": [
+   1.16,
+   2.76
+  ]
+ },
+ "18 cells without HoVer: 1.2 - agent12": {
+  "cells": 18,
+  "mean_pp": -0.01,
+  "ci95_pp": [
+   -1.71,
+   1.65
+  ]
+ },
+ "18 cells without HoVer: 1.2 - reviewer12": {
+  "cells": 18,
+  "mean_pp": 0.54,
+  "ci95_pp": [
+   -0.16,
+   1.31
+  ]
+ },
+ "per_benchmark": {
+  "aime": {
+   "minus_agent": {
+    "cells": 3,
+    "mean_pp": -1.11,
+    "ci95_pp": [
+     -3.33,
+     0.0
+    ]
+   },
+   "minus_reviewer": {
+    "cells": 3,
+    "mean_pp": 0.0,
+    "ci95_pp": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "natplan": {
+   "minus_agent": {
+    "cells": 3,
+    "mean_pp": 2.67,
+    "ci95_pp": [
+     0.0,
+     6.0
+    ]
+   },
+   "minus_reviewer": {
+    "cells": 3,
+    "mean_pp": 2.67,
+    "ci95_pp": [
+     0.67,
+     5.33
+    ]
+   }
+  },
+  "hover": {
+   "minus_agent": {
+    "cells": 3,
+    "mean_pp": 13.67,
+    "ci95_pp": [
+     10.0,
+     17.67
+    ]
+   },
+   "minus_reviewer": {
+    "cells": 3,
+    "mean_pp": 10.33,
+    "ci95_pp": [
+     7.0,
+     14.0
+    ]
+   }
+  },
+  "toolhop": {
+   "minus_agent": {
+    "cells": 3,
+    "mean_pp": 2.37,
+    "ci95_pp": [
+     -1.02,
+     5.75
+    ]
+   },
+   "minus_reviewer": {
+    "cells": 3,
+    "mean_pp": 1.0,
+    "ci95_pp": [
+     -1.37,
+     3.37
+    ]
+   }
+  },
+  "bird": {
+   "minus_agent": {
+    "cells": 3,
+    "mean_pp": 0.67,
+    "ci95_pp": [
+     -2.33,
+     3.67
+    ]
+   },
+   "minus_reviewer": {
+    "cells": 3,
+    "mean_pp": 0.0,
+    "ci95_pp": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "gpqa": {
+   "minus_agent": {
+    "cells": 3,
+    "mean_pp": -4.07,
+    "ci95_pp": [
+     -11.3,
+     3.12
+    ]
+   },
+   "minus_reviewer": {
+    "cells": 3,
+    "mean_pp": 1.04,
+    "ci95_pp": [
+     0.0,
+     3.12
+    ]
+   }
+  },
+  "ifbench": {
+   "minus_agent": {
+    "cells": 3,
+    "mean_pp": -0.56,
+    "ci95_pp": [
+     -3.78,
+     2.89
+    ]
+   },
+   "minus_reviewer": {
+    "cells": 3,
+    "mean_pp": -1.44,
+    "ci95_pp": [
+     -3.22,
+     0.0
+    ]
+   }
+  }
+ }
+}

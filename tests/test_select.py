@@ -90,3 +90,20 @@ def test_switch_power_matches_the_known_operating_point():
     # the real non-inferiority test protects against a 5 pp loss
     assert switch_power(-0.05, 0.45, 100, "non_inferiority") < 0.05
     assert switch_power(0.0, 0.0, 10) == 1.0
+
+
+def test_certified_switch_rejects_harm_and_accepts_a_clear_gain():
+    from morphen.select import certified, task_switch
+
+    gain = [(i, 1.0 if i % 3 else 0.0) for i in range(60)]  # +0.67 mean, clear gain
+    assert certified(gain)[0] and task_switch(gain, "certified")[0]
+    harm = [(i, -1.0 if i % 5 == 0 else 0.0) for i in range(200)]  # -0.20 mean: worse than the 5 pp margin
+    assert not certified(harm)[0]
+    small = [(i, 0.0) for i in range(10)]  # no evidence: not certified at n = 10
+    assert not certified(small)[0]
+    import pytest
+
+    from morphen.select import switch_power
+
+    with pytest.raises(ValueError):
+        switch_power(0.0, 0.3, 100, rule="certified")

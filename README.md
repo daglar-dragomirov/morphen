@@ -148,14 +148,22 @@ constraints), `tool_qa()` (an abstention is not an answer) and `free_text()`.
 
 For outputs that are sets of items scored by recall (retrieved documents, cited sources), `doc_set()` merges instead of
 selecting: an element-wise vote over the forms' sets, capped at the program's own output size. On HoVer this beat
-taking the reviewer's set by about +6 pp on development data for every optimizer.
+taking the reviewer's set by about +6 pp on development data for every optimizer. Since 1.3.1 the merge is
+**monotone** by default: every item the program returned is kept, and the vote only fills the free slots. On the frozen
+test rows this kept 96-97 % of the plain merge's gain, and no item fell below the program out of more than 2,400.
+`doc_set(monotone=False)` gives the 1.1 / 1.2 merge.
 
-### Never worse than the program
+### Guarding against harm
 
 `fit` runs the forms on labeled selection data and compares MORPHEN with the program item by item. With the default
 `switch="do_no_harm"` (the 1.0 rule) the layer is used unless it is shown worse by more than one clustered standard
-error; `switch="non_inferiority"` accepts it only if it is shown to be at most `margin` worse. `switch_power` gives the
-operating characteristic of either for your sample size. If the layer is not used, the wrapped object is exactly the
+error. This is a screen, not a guarantee: on 30 selection items it still deploys a layer that is truly 5-10 pp worse
+about 45 % of the time. `switch="non_inferiority"` accepts the layer only if it is shown to be at most `margin` worse,
+and `switch_power` gives the operating characteristic of either for your sample size. **`switch="certified"`**
+(optional, 1.3.1) is a betting test with a real guarantee: a layer worse than the program by 5 pp or more is accepted
+with probability at most 5 %, at any sample size. On the research rows it had the same test accuracy as the default and
+never deployed a 5-10 pp worse layer. Its price is that a small or noisy task may stay off until enough selection data
+exists. If the layer is not used, the wrapped object is exactly the
 program, at exactly its cost.
 
 ## Results
@@ -284,8 +292,8 @@ settings and the analysis were pre-registered before any model saw them (per-opt
 
 Every pre-registered claim holds, in order: 1.2 beats the program (+14.3, p = 0.0001); 1.2 beats 1.1 on the same items
 (**+2.8** [+1.3, +4.3]); and 1.2 beats the program run at the same high reasoning effort (**+6.4** [+4.3, +8.5]), so
-the gain is the layer, not just more thinking: on HoVer, ToolHop and BIRD that compute-matched control gains under two
-points. The exception, reported as is: on GPQA-extended (+14.4) and IFBench (+4.1) the program at high effort alone
+the gain is the layer, not just more thinking: on HoVer, ToolHop and BIRD that effort-matched control gains under two
+points. The control matches reasoning effort, not dollars: it costs 2.75× the program against 1.2's 7.7× (see Cost). The exception, reported as is: on GPQA-extended (+14.4) and IFBench (+4.1) the program at high effort alone
 beats 1.2, whose program form keeps the task model's effort; those two reward thinking more than extra forms.
 
 **Fresh test (TEST-B, MORPHEN 1.1)** — 1,010 new items, used nowhere in development or in the sealed test; the 1.1
@@ -373,8 +381,12 @@ abstention check on ToolHop, the verifier on AIME, LiveBench and LiveCodeBench, 
 Every entry was decided on the optimizer's own selection data (PARETO + FIT) by a gate fixed in advance, before the
 tests were opened; "high" means `agent_lm` set to the task model at reasoning effort high (max_tokens 32,768).
 
-**Cost**: about 2.6× the program's inference cost in `lite` mode and 4.6× in `full` mode with the agents on the task
-model (1.1); with `agent_lm` at a higher reasoning effort (1.2) the agents cost more. There is no optimization cost.
+**Cost** (measured dollars per item on the fresh test TEST-C, mean over its 21 cells): the 1.1 forms cost **3.0×**
+the program; 1.2, with `agent_lm` at reasoning effort high, costs **7.7×**. The multiple varies a lot by task, from
+3× on IFBench to 43× on GPQA, where the agents think longest. For comparison, the program run at the same high effort
+costs 2.75×. At 1.09× that control's dollars, the 1.1 forms are +3.6 pp [+1.5, +5.8] more accurate. This holds when
+`lite` bills the reviewer, whose draft is the program run; if the program form is billed separately as well, the
+ratio is 1.13× (`research/stage0-20261203`, S-2). There is no optimization cost.
 
 ## API
 

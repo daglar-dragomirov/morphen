@@ -1,0 +1,23 @@
+TEST-C frontier (mean over 21 cells)
+arm      acc %   USD/item  x prog  x ctrl | evaluated costing (lite + program): USD, x ctrl
+prog     71.67    0.00201    1.00    0.36 | 0.00201 0.36
+ctrl     79.59    0.00553    2.75    1.00 | 0.00553 1.00
+v11      83.22    0.00603    3.00    1.09 | 0.00623 1.13
+v12      85.99    0.01542    7.68    2.79 | 0.01562 2.83
+
+1.1 - control: +3.63 [+1.50, +5.78]
+1.2 - 1.1:     +2.77 [+1.26, +4.32]
+1.2 - control: +6.40 [+4.34, +8.46]  (registered S2: +6.4 [+4.3, +8.5])
+dollar ratio 1.1 / control: 1.090 [1.076, 1.105] (2,000 draws); evaluated costing: 1.126 (lite billed as program + reviewer)
+
+per benchmark: acc gain (pp) @ dollars x program  |  1.1 - control [95 %]
+  aime     ctrl +22.2@ 2.9x  1.1 +33.3@ 2.7x  1.2 +35.6@ 7.0x  | +11.11 [+2.22, +20.00]
+  natplan  ctrl +10.7@ 1.4x  1.1 +18.0@ 3.7x  1.2 +19.3@ 5.0x  | +7.33 [+2.67, +12.00]
+  hover    ctrl  +0.7@ 1.5x  1.1 +15.0@ 4.8x  1.2 +20.3@15.6x  | +14.33 [+10.00, +19.00]
+  toolhop  ctrl  +1.7@ 1.5x  1.1  +4.4@ 2.7x  1.2  +8.5@ 4.3x  | +2.69 [-1.37, +6.77]
+  bird     ctrl  +1.7@ 1.1x  1.1  +4.0@ 2.9x  1.2  +4.7@ 3.9x  | +2.33 [-1.00, +5.67]
+  gpqa     ctrl +14.4@14.6x  1.1  +5.1@ 5.5x  1.2  +9.2@43.2x  | -9.31 [-17.49, -1.17]
+  ifbench  ctrl  +4.1@ 1.8x  1.1  +1.0@ 1.9x  1.2  +2.7@ 2.2x  | -3.11 [-6.22, -0.22]
+
+DECISION (fixed rule): lower bound of 1.1 - control = +1.50 pp (> 0: True); dollar ratio 1.090 (<= 1.1: True)  ->  claim HOLDS (package costing)
+   under the evaluated costing (lite billed as program + reviewer): ratio 1.126 -> DOES NOT HOLD

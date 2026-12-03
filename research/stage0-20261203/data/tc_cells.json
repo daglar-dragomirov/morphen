@@ -1,0 +1,401 @@
+{
+ "gepa:toolhop": {
+  "opt": "gepa",
+  "ds": "toolhop",
+  "name": "ptth",
+  "n": 99,
+  "use11": true,
+  "use12": true,
+  "m11": "full",
+  "m12": "full",
+  "usd": {
+   "assembled": 0.0028362,
+   "assembled_v12": 0.0054454,
+   "liquid": 0.001723,
+   "liquid_v12": 0.0050578,
+   "rigid": 0.0016558,
+   "rigid_hi": 0.0027189
+  },
+  "stock_usd": 1.924261
+ },
+ "mipro:toolhop": {
+  "opt": "mipro",
+  "ds": "toolhop",
+  "name": "ptmth",
+  "n": 98,
+  "use11": true,
+  "use12": true,
+  "m11": "full",
+  "m12": "full",
+  "usd": {
+   "assembled": 0.0033686,
+   "assembled_v12": 0.0060471,
+   "liquid": 0.0016062,
+   "liquid_v12": 0.0043245,
+   "rigid": 0.0024866,
+   "rigid_hi": 0.0034709
+  },
+  "stock_usd": 2.087791
+ },
+ "simba:toolhop": {
+  "opt": "simba",
+  "ds": "toolhop",
+  "name": "ptsth",
+  "n": 98,
+  "use11": true,
+  "use12": true,
+  "m11": "full",
+  "m12": "full",
+  "usd": {
+   "assembled": 0.0030281,
+   "assembled_v12": 0.005213,
+   "liquid": 0.0013135,
+   "liquid_v12": 0.0045231,
+   "rigid": 0.0020035,
+   "rigid_hi": 0.0027305
+  },
+  "stock_usd": 1.843525
+ },
+ "gepa:hover": {
+  "opt": "gepa",
+  "ds": "hover",
+  "name": "j6v",
+  "n": 100,
+  "use11": true,
+  "use12": true,
+  "m11": "full",
+  "m12": "full",
+  "usd": {
+   "assembled": 0.0015177,
+   "assembled_v12": 0.0022163,
+   "liquid": 0.0009793,
+   "liquid_v12": 0.0021991,
+   "rigid": 0.0006679,
+   "rigid_hi": 0.0011377
+  },
+  "stock_usd": 0.871794
+ },
+ "mipro:hover": {
+  "opt": "mipro",
+  "ds": "hover",
+  "name": "ptmv",
+  "n": 100,
+  "use11": true,
+  "use12": true,
+  "m11": "full",
+  "m12": "full",
+  "usd": {
+   "assembled": 0.0016417,
+   "assembled_v12": 0.0061068,
+   "liquid": 0.0009964,
+   "liquid_v12": 0.0104021,
+   "rigid": 0.000703,
+   "rigid_hi": 0.0010175
+  },
+  "stock_usd": 2.086751
+ },
+ "simba:hover": {
+  "opt": "simba",
+  "ds": "hover",
+  "name": "ptsv",
+  "n": 100,
+  "use11": true,
+  "use12": true,
+  "m11": "full",
+  "m12": "full",
+  "usd": {
+   "assembled": 0.0014572,
+   "assembled_v12": 0.003451,
+   "liquid": 0.0009726,
+   "liquid_v12": 0.0045885,
+   "rigid": 0.0006184,
+   "rigid_hi": 0.0008108
+  },
+  "stock_usd": 1.189856
+ },
+ "gepa:aime": {
+  "opt": "gepa",
+  "ds": "aime",
+  "name": "j6a",
+  "n": 30,
+  "use11": true,
+  "use12": true,
+  "m11": "full",
+  "m12": "full",
+  "usd": {
+   "assembled": 0.0095387,
+   "assembled_v12": 0.0291854,
+   "liquid": 0.0028909,
+   "liquid_v12": 0.0301787,
+   "rigid": 0.0138601,
+   "rigid_hi": 0.0176218
+  },
+  "stock_usd": 3.09827
+ },
+ "mipro:aime": {
+  "opt": "mipro",
+  "ds": "aime",
+  "name": "ptma",
+  "n": 30,
+  "use11": true,
+  "use12": true,
+  "m11": "full",
+  "m12": "full",
+  "usd": {
+   "assembled": 0.0128377,
+   "assembled_v12": 0.021757,
+   "liquid": 0.0044248,
+   "liquid_v12": 0.0318018,
+   "rigid": 0.0041788,
+   "rigid_hi": 0.0299436
+  },
+  "stock_usd": 3.148312
+ },
+ "simba:aime": {
+  "opt": "simba",
+  "ds": "aime",
+  "name": "ptsa",
+  "n": 30,
+  "use11": true,
+  "use12": true,
+  "m11": "full",
+  "m12": "full",
+  "usd": {
+   "assembled": 0.0115341,
+   "assembled_v12": 0.0494706,
+   "liquid": 0.0045235,
+   "liquid_v12": 0.0327652,
+   "rigid": 0.0048232,
+   "rigid_hi": 0.0197602
+  },
+  "stock_usd": 3.686305
+ },
+ "gepa:natplan": {
+  "opt": "gepa",
+  "ds": "natplan",
+  "name": "ptnp",
+  "n": 50,
+  "use11": true,
+  "use12": true,
+  "m11": "full",
+  "m12": "full",
+  "usd": {
+   "assembled": 0.0058263,
+   "assembled_v12": 0.0101332,
+   "liquid": 0.0033095,
+   "liquid_v12": 0.005707,
+   "rigid": 0.0020516,
+   "rigid_hi": 0.0032819
+  },
+  "stock_usd": 1.515474
+ },
+ "mipro:natplan": {
+  "opt": "mipro",
+  "ds": "natplan",
+  "name": "ptmnp",
+  "n": 50,
+  "use11": true,
+  "use12": true,
+  "m11": "full",
+  "m12": "full",
+  "usd": {
+   "assembled": 0.0027637,
+   "assembled_v12": 0.0039002,
+   "liquid": 0.0024572,
+   "liquid_v12": 0.0033141,
+   "rigid": 0.0016787,
+   "rigid_hi": 0.0030224
+  },
+  "stock_usd": 0.856817
+ },
+ "simba:natplan": {
+  "opt": "simba",
+  "ds": "natplan",
+  "name": "ptsnp",
+  "n": 50,
+  "use11": true,
+  "use12": true,
+  "m11": "full",
+  "m12": "full",
+  "usd": {
+   "assembled": 0.0035079,
+   "assembled_v12": 0.0046501,
+   "liquid": 0.0036393,
+   "liquid_v12": 0.0050842,
+   "rigid": 0.0023226,
+   "rigid_hi": 0.0022212
+  },
+  "stock_usd": 1.071271
+ },
+ "gepa:ifbench": {
+  "opt": "gepa",
+  "ds": "ifbench",
+  "name": "j6i",
+  "n": 50,
+  "use11": true,
+  "use12": true,
+  "m11": "lite",
+  "m12": "lite",
+  "usd": {
+   "assembled": 0.0021706,
+   "assembled_v12": 0.0023494,
+   "liquid": 0.0014765,
+   "liquid_v12": 0.0054977,
+   "rigid": 0.0008589,
+   "rigid_hi": 0.0018181
+  },
+  "stock_usd": 0.708555
+ },
+ "mipro:ifbench": {
+  "opt": "mipro",
+  "ds": "ifbench",
+  "name": "ptmi",
+  "n": 50,
+  "use11": false,
+  "use12": false,
+  "m11": "lite",
+  "m12": "lite",
+  "usd": {
+   "assembled": 0.0016969,
+   "assembled_v12": 0.0030148,
+   "liquid": 0.0010707,
+   "liquid_v12": 0.0027537,
+   "rigid": 0.00094,
+   "rigid_hi": 0.0015373
+  },
+  "stock_usd": 0.550677
+ },
+ "simba:ifbench": {
+  "opt": "simba",
+  "ds": "ifbench",
+  "name": "ptsi",
+  "n": 50,
+  "use11": true,
+  "use12": true,
+  "m11": "lite",
+  "m12": "lite",
+  "usd": {
+   "assembled": 0.0016396,
+   "assembled_v12": 0.0020851,
+   "liquid": 0.0008439,
+   "liquid_v12": 0.0020357,
+   "rigid": 0.0006919,
+   "rigid_hi": 0.0012428
+  },
+  "stock_usd": 0.426947
+ },
+ "gepa:bird": {
+  "opt": "gepa",
+  "ds": "bird",
+  "name": "ptbr",
+  "n": 100,
+  "use11": true,
+  "use12": true,
+  "m11": "lite",
+  "m12": "lite",
+  "usd": {
+   "assembled": 0.0009667,
+   "assembled_v12": 0.0015285,
+   "liquid": 0.0007533,
+   "liquid_v12": 0.0012207,
+   "rigid": 0.0001853,
+   "rigid_hi": 0.0002532
+  },
+  "stock_usd": 0.490761
+ },
+ "mipro:bird": {
+  "opt": "mipro",
+  "ds": "bird",
+  "name": "ptmbr",
+  "n": 100,
+  "use11": true,
+  "use12": true,
+  "m11": "lite",
+  "m12": "lite",
+  "usd": {
+   "assembled": 0.0012249,
+   "assembled_v12": 0.0014496,
+   "liquid": 0.0007177,
+   "liquid_v12": 0.0009666,
+   "rigid": 0.000581,
+   "rigid_hi": 0.000645
+  },
+  "stock_usd": 0.558472
+ },
+ "simba:bird": {
+  "opt": "simba",
+  "ds": "bird",
+  "name": "ptsbr",
+  "n": 100,
+  "use11": true,
+  "use12": true,
+  "m11": "lite",
+  "m12": "lite",
+  "usd": {
+   "assembled": 0.001001,
+   "assembled_v12": 0.001319,
+   "liquid": 0.0006429,
+   "liquid_v12": 0.0008818,
+   "rigid": 0.0003443,
+   "rigid_hi": 0.0003506
+  },
+  "stock_usd": 0.453947
+ },
+ "gepa:gpqa": {
+  "opt": "gepa",
+  "ds": "gpqa",
+  "name": "j6g",
+  "n": 33,
+  "use11": true,
+  "use12": true,
+  "m11": "lite",
+  "m12": "lite",
+  "usd": {
+   "assembled": 0.0011656,
+   "assembled_v12": 0.0264343,
+   "liquid": 0.0014292,
+   "liquid_v12": 0.0171898,
+   "rigid": 0.0003642,
+   "rigid_hi": 0.0113029
+  },
+  "stock_usd": 1.910242
+ },
+ "mipro:gpqa": {
+  "opt": "mipro",
+  "ds": "gpqa",
+  "name": "ptmg",
+  "n": 33,
+  "use11": true,
+  "use12": true,
+  "m11": "lite",
+  "m12": "lite",
+  "usd": {
+   "assembled": 0.0024443,
+   "assembled_v12": 0.009082,
+   "liquid": 0.0013458,
+   "liquid_v12": 0.0138029,
+   "rigid": 0.0009034,
+   "rigid_hi": 0.0028913
+  },
+  "stock_usd": 1.0055
+ },
+ "simba:gpqa": {
+  "opt": "simba",
+  "ds": "gpqa",
+  "name": "ptsg",
+  "n": 32,
+  "use11": true,
+  "use12": true,
+  "m11": "lite",
+  "m12": "lite",
+  "usd": {
+   "assembled": 0.0048566,
+   "assembled_v12": 0.0308945,
+   "liquid": 0.0008614,
+   "liquid_v12": 0.0262298,
+   "rigid": 0.0002708,
+   "rigid_hi": 0.0083238
+  },
+  "stock_usd": 2.285982
+ }
+}

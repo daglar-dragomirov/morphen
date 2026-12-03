@@ -1,0 +1,407 @@
+{
+ "N1:gpqa": {
+  "cells": [
+   "j6g",
+   "ptmg",
+   "ptsg"
+  ],
+  "PF": {
+   "new_minus_old": [
+    4.33,
+    4.03,
+    108
+   ],
+   "rule_old": 75.41,
+   "rule_new": 79.74,
+   "liquid": [
+    72.82,
+    81.47
+   ],
+   "assembled": [
+    74.92,
+    79.74
+   ],
+   "won": 19,
+   "lost": 5
+  },
+  "gate": true
+ },
+ "N1:bird": {
+  "cells": [
+   "ptbr",
+   "ptmbr",
+   "ptsbr"
+  ],
+  "PF": {
+   "new_minus_old": [
+    12.57,
+    3.78,
+    108
+   ],
+   "rule_old": 66.14,
+   "rule_new": 78.71,
+   "liquid": [
+    63.94,
+    73.62
+   ],
+   "assembled": [
+    63.92,
+    78.71
+   ],
+   "won": 22,
+   "lost": 5
+  },
+  "gate": true
+ },
+ "N1:aime": {
+  "cells": [
+   "j6a",
+   "ptma",
+   "ptsa"
+  ],
+  "PF": {
+   "new_minus_old": [
+    5.6,
+    1.94,
+    108
+   ],
+   "rule_old": 91.28,
+   "rule_new": 96.88,
+   "liquid": [
+    86.2,
+    96.92
+   ],
+   "assembled": [
+    88.76,
+    95.89
+   ],
+   "won": 12,
+   "lost": 1
+  },
+  "gate": true
+ },
+ "N1:livebench": {
+  "cells": [
+   "j6l",
+   "ptml",
+   "ptsl2"
+  ],
+  "PF": {
+   "new_minus_old": [
+    2.04,
+    1.24,
+    108
+   ],
+   "rule_old": 87.7,
+   "rule_new": 89.74,
+   "liquid": [
+    84.38,
+    87.76
+   ],
+   "assembled": [
+    85.96,
+    89.54
+   ],
+   "won": 22,
+   "lost": 9
+  },
+  "gate": true
+ },
+ "N1:natplan": {
+  "cells": [
+   "ptnp",
+   "ptmnp",
+   "ptsnp"
+  ],
+  "PF": {
+   "new_minus_old": [
+    1.67,
+    0.79,
+    101
+   ],
+   "rule_old": 98.33,
+   "rule_new": 100.0,
+   "liquid": [
+    92.0,
+    98.33
+   ],
+   "assembled": [
+    90.0,
+    89.44
+   ],
+   "won": 5,
+   "lost": 0
+  },
+  "gate": true
+ },
+ "N1:toolhop": {
+  "cells": [
+   "ptth",
+   "ptmth",
+   "ptsth"
+  ],
+  "PF": {
+   "new_minus_old": [
+    5.09,
+    2.5,
+    108
+   ],
+   "rule_old": 73.85,
+   "rule_new": 78.94,
+   "liquid": [
+    59.9,
+    73.15
+   ],
+   "assembled": [
+    70.56,
+    74.76
+   ],
+   "won": 13,
+   "lost": 5
+  },
+  "gate": true
+ },
+ "N1:hotpotqa": {
+  "cells": [
+   "j6h",
+   "ptmh",
+   "ptsh"
+  ],
+  "PF": {
+   "new_minus_old": [
+    -0.06,
+    1.02,
+    108
+   ],
+   "rule_old": 78.71,
+   "rule_new": 78.65,
+   "liquid": [
+    75.87,
+    77.68
+   ],
+   "assembled": [
+    78.71,
+    78.65
+   ],
+   "won": 5,
+   "lost": 5
+  },
+  "gate": false
+ },
+ "N1:hover": {
+  "cells": [
+   "j6v",
+   "ptmv",
+   "ptsv"
+  ],
+  "PF": {
+   "new_minus_old": [
+    4.01,
+    2.17,
+    108
+   ],
+   "rule_old": 85.13,
+   "rule_new": 89.14,
+   "liquid": [
+    51.13,
+    72.95
+   ],
+   "assembled": [
+    78.31,
+    82.5
+   ],
+   "won": 9,
+   "lost": 3
+  },
+  "gate": true
+ },
+ "N1:ifbench": {
+  "cells": [
+   "j6i",
+   "ptmi",
+   "ptsi"
+  ],
+  "PF": {
+   "new_minus_old": [
+    2.28,
+    1.03,
+    93
+   ],
+   "rule_old": 94.06,
+   "rule_new": 96.34,
+   "liquid": [
+    89.09,
+    93.18
+   ],
+   "assembled": [
+    94.06,
+    96.34
+   ],
+   "won": 14,
+   "lost": 3
+  },
+  "gate": true
+ },
+ "N1:pupa": {
+  "cells": [
+   "j6p",
+   "ptmp",
+   "ptsp"
+  ],
+  "PF": {
+   "new_minus_old": [
+    -0.04,
+    1.78,
+    93
+   ],
+   "rule_old": 94.05,
+   "rule_new": 94.01,
+   "liquid": [
+    87.98,
+    93.78
+   ],
+   "assembled": [
+    94.05,
+    94.01
+   ],
+   "won": 18,
+   "lost": 8
+  },
+  "gate": false
+ },
+ "N2:toolhop": {
+  "cells": [
+   "ptth",
+   "ptmth",
+   "ptsth"
+  ],
+  "PF": {
+   "new_minus_old": [
+    4.73,
+    2.05,
+    172
+   ],
+   "rule_old": 75.4,
+   "rule_new": 80.13,
+   "liquid": [
+    59.96,
+    78.0
+   ],
+   "assembled": [
+    71.0,
+    79.27
+   ],
+   "won": 20,
+   "lost": 6
+  },
+  "gate": true
+ },
+ "N2:hotpotqa": {
+  "cells": [
+   "j6h",
+   "ptmh",
+   "ptsh"
+  ],
+  "PF": {
+   "new_minus_old": [
+    -1.02,
+    1.08,
+    108
+   ],
+   "rule_old": 78.71,
+   "rule_new": 77.7,
+   "liquid": [
+    75.87,
+    77.75
+   ],
+   "assembled": [
+    78.71,
+    73.92
+   ],
+   "won": 4,
+   "lost": 7
+  },
+  "gate": false
+ },
+ "N2:hover": {
+  "cells": [
+   "j6v",
+   "ptmv",
+   "ptsv"
+  ],
+  "PF": {
+   "new_minus_old": [
+    1.66,
+    1.77,
+    108
+   ],
+   "rule_old": 85.13,
+   "rule_new": 86.79,
+   "liquid": [
+    51.13,
+    64.06
+   ],
+   "assembled": [
+    78.31,
+    80.0
+   ],
+   "won": 5,
+   "lost": 3
+  },
+  "gate": false
+ },
+ "N12:toolhop": {
+  "cells": [
+   "ptth",
+   "ptmth",
+   "ptsth"
+  ],
+  "PF": {
+   "new_minus_old": [
+    7.64,
+    2.77,
+    108
+   ],
+   "rule_old": 73.85,
+   "rule_new": 81.49,
+   "liquid": [
+    59.9,
+    79.66
+   ],
+   "assembled": [
+    70.56,
+    76.6
+   ],
+   "won": 18,
+   "lost": 5
+  },
+  "gate": true
+ },
+ "N12:hover": {
+  "cells": [
+   "j6v",
+   "ptmv",
+   "ptsv"
+  ],
+  "PF": {
+   "new_minus_old": [
+    6.25,
+    2.41,
+    108
+   ],
+   "rule_old": 85.13,
+   "rule_new": 91.38,
+   "liquid": [
+    51.13,
+    75.24
+   ],
+   "assembled": [
+    78.31,
+    82.46
+   ],
+   "won": 11,
+   "lost": 2
+  },
+  "gate": true
+ }
+}

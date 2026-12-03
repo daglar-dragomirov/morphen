@@ -1,0 +1,35 @@
+(b) do-no-harm with the deployed 1.2 forms (weighted screen rows): use iff mean + 1 se >= 0
+cell                  n  gain pp     se  use (1.2 forms) frozen 1.2  change
+gepa:aime            36   +31.23   8.60             True       True  
+gepa:bird            36   +33.67   8.60             True       True  
+gepa:gpqa            36   +19.74   6.43             True       True  
+gepa:hover           36   +12.98   5.01             True       True  
+gepa:ifbench         31    +2.60   1.73             True       True  
+gepa:livebench       36   +15.87   5.49             True       True  
+gepa:natplan         34   +19.00   6.73             True       True  
+gepa:toolhop         36   +21.88   7.20             True       True  
+mipro:aime           36   +31.79   8.92             True       True  
+mipro:bird           36   +23.73   7.61             True       True  
+mipro:gpqa           36    +1.49  10.61             True       True  
+mipro:hover          36   +19.91   6.53             True       True  
+mipro:ifbench        31    +0.00   0.00             True      False  CHANGED  TEST-C post hoc: cell +0.00 [+0.00, +0.00] -> +4.33 [+0.00, +9.33]; benchmark +2.69 -> +4.13
+mipro:livebench      36   +10.99   4.53             True       True  
+mipro:natplan        32   +20.00   7.15             True       True  
+mipro:toolhop        36    +6.00   3.20             True       True  
+simba:aime           36   +36.44   9.77             True       True  
+simba:bird           36   +22.29   7.47             True       True  
+simba:gpqa           36   +21.48   6.81             True       True  
+simba:hover          36   +26.98   7.76             True       True  
+simba:ifbench        31    +2.33   1.48             True       True  
+simba:livebench      36   +17.00   5.77             True       True  
+simba:natplan        35   +19.00   6.67             True       True  
+simba:toolhop        36    +7.87   3.77             True       True  
+cells whose decision changes: mipro:ifbench
+
+(a) lazy full (packaged) - evaluated rule: items that differ and pp (mean over the benchmark's cells)
+  TEST-C 1.2 forms: aime +0.00 pp (0 items); bird +0.00 pp (0 items); gpqa +0.00 pp (0 items); ifbench +0.00 pp (0 items); natplan -0.67 pp (1 items); toolhop +0.00 pp (0 items)
+      natplan: gepa:natplan -2.00
+  1.1-form P+F rows: aime +0.00 pp (0 items); bird +0.00 pp (0 items); gpqa +0.00 pp (0 items); hotpotqa +0.00 pp (0 items); ifbench +0.00 pp (0 items); livebench +0.00 pp (0 items); natplan -0.67 pp (2 items); toolhop +0.00 pp (0 items)
+      natplan: mipro:natplan -2.00
+  1.1-form DEV rows: aime +0.00 pp (0 items); bird +0.00 pp (0 items); gpqa +0.00 pp (0 items); hotpotqa +0.00 pp (0 items); ifbench +0.00 pp (0 items); livebench +0.00 pp (0 items); natplan -0.67 pp (4 items); toolhop +0.00 pp (0 items)
+      natplan: gepa:natplan -0.50, mipro:natplan -0.50, simba:natplan -1.00

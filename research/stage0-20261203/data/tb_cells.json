@@ -1,0 +1,203 @@
+{
+ "gepa:bird": {
+  "opt": "gepa",
+  "ds": "bird",
+  "name": "ptbr",
+  "n": 300,
+  "use11": true,
+  "m11": "lite",
+  "usd": {
+   "assembled": 0.0010601,
+   "liquid": 0.0008525,
+   "rigid": 0.0001912
+  }
+ },
+ "mipro:bird": {
+  "opt": "mipro",
+  "ds": "bird",
+  "name": "ptmbr",
+  "n": 300,
+  "use11": true,
+  "m11": "lite",
+  "usd": {
+   "assembled": 0.0013365,
+   "liquid": 0.0007311,
+   "rigid": 0.0006265
+  }
+ },
+ "simba:bird": {
+  "opt": "simba",
+  "ds": "bird",
+  "name": "ptsbr",
+  "n": 300,
+  "use11": true,
+  "m11": "lite",
+  "usd": {
+   "assembled": 0.0010383,
+   "liquid": 0.0006701,
+   "rigid": 0.0002983
+  }
+ },
+ "gepa:toolhop": {
+  "opt": "gepa",
+  "ds": "toolhop",
+  "name": "ptth",
+  "n": 200,
+  "use11": true,
+  "m11": "full",
+  "usd": {
+   "assembled": 0.0031987,
+   "liquid": 0.002635,
+   "rigid": 0.0019329
+  }
+ },
+ "mipro:toolhop": {
+  "opt": "mipro",
+  "ds": "toolhop",
+  "name": "ptmth",
+  "n": 200,
+  "use11": true,
+  "m11": "full",
+  "usd": {
+   "assembled": 0.0034133,
+   "liquid": 0.0022201,
+   "rigid": 0.0023819
+  }
+ },
+ "simba:toolhop": {
+  "opt": "simba",
+  "ds": "toolhop",
+  "name": "ptsth",
+  "n": 200,
+  "use11": true,
+  "m11": "full",
+  "usd": {
+   "assembled": 0.0033742,
+   "liquid": 0.0022788,
+   "rigid": 0.0020822
+  }
+ },
+ "gepa:gpqa": {
+  "opt": "gepa",
+  "ds": "gpqa",
+  "name": "j6g",
+  "n": 160,
+  "use11": true,
+  "m11": "lite",
+  "usd": {
+   "assembled": 0.0023519,
+   "liquid": 0.0013147,
+   "rigid": 0.0006721
+  }
+ },
+ "mipro:gpqa": {
+  "opt": "mipro",
+  "ds": "gpqa",
+  "name": "ptmg",
+  "n": 160,
+  "use11": true,
+  "m11": "lite",
+  "usd": {
+   "assembled": 0.0009336,
+   "liquid": 0.0013996,
+   "rigid": 0.0003905
+  }
+ },
+ "simba:gpqa": {
+  "opt": "simba",
+  "ds": "gpqa",
+  "name": "ptsg",
+  "n": 160,
+  "use11": true,
+  "m11": "lite",
+  "usd": {
+   "assembled": 0.0016877,
+   "liquid": 0.0007028,
+   "rigid": 0.000497
+  }
+ },
+ "gepa:hover": {
+  "opt": "gepa",
+  "ds": "hover",
+  "name": "j6v",
+  "n": 150,
+  "use11": true,
+  "m11": "full",
+  "usd": {
+   "assembled": 0.0019532,
+   "liquid": 0.0012768,
+   "rigid": 0.0007456,
+   "rigid2": 0.0007014,
+   "rigid3": 0.0007293
+  }
+ },
+ "mipro:hover": {
+  "opt": "mipro",
+  "ds": "hover",
+  "name": "ptmv",
+  "n": 150,
+  "use11": true,
+  "m11": "full",
+  "usd": {
+   "assembled": 0.0030206,
+   "liquid": 0.0025339,
+   "rigid": 0.0007153,
+   "rigid2": 0.0006672,
+   "rigid3": 0.0006681
+  }
+ },
+ "simba:hover": {
+  "opt": "simba",
+  "ds": "hover",
+  "name": "ptsv",
+  "n": 150,
+  "use11": true,
+  "m11": "full",
+  "usd": {
+   "assembled": 0.001753,
+   "liquid": 0.0011681,
+   "rigid": 0.000633,
+   "rigid2": 0.0006054,
+   "rigid3": 0.0006042
+  }
+ },
+ "gepa:hotpotqa": {
+  "opt": "gepa",
+  "ds": "hotpotqa",
+  "name": "j6h",
+  "n": 200,
+  "use11": true,
+  "m11": "lite",
+  "usd": {
+   "assembled": 0.0013642,
+   "liquid": 0.0004927,
+   "rigid": 0.0009108
+  }
+ },
+ "mipro:hotpotqa": {
+  "opt": "mipro",
+  "ds": "hotpotqa",
+  "name": "ptmh",
+  "n": 200,
+  "use11": true,
+  "m11": "lite",
+  "usd": {
+   "assembled": 0.0008977,
+   "liquid": 0.0005183,
+   "rigid": 0.0004916
+  }
+ },
+ "simba:hotpotqa": {
+  "opt": "simba",
+  "ds": "hotpotqa",
+  "name": "ptsh",
+  "n": 200,
+  "use11": true,
+  "m11": "lite",
+  "usd": {
+   "assembled": 0.0008133,
+   "liquid": 0.00046,
+   "rigid": 0.0003693
+  }
+ }
+}

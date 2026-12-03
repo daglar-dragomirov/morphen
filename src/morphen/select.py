@@ -118,16 +118,45 @@ def non_inferiority(deltas: Iterable[tuple[Hashable, float]], z: float = 1.645,
     return m - z * se >= -margin, m, se
 
 
-SWITCHES = {"do_no_harm": do_no_harm, "non_inferiority": non_inferiority}
+def certified(deltas: Iterable[tuple[Hashable, float]], alpha: float = 0.05,
+              margin: float = 0.05) -> tuple[bool, float, float]:
+    """Certified non-inferiority (optional mode since 1.3.1): accepts iff a betting test rejects H0: E[d] <= -margin.
+
+    Units are clusters (their mean difference, in [-1, 1]), taken in the given order. Capital
+    K_t = mean over c in {.25, .5, .75} of prod_{i <= t} (1 + c / (1 - margin) * (d_i + margin)) is a non-negative
+    supermartingale under H0, so by Ville's inequality a layer truly worse than the program by ``margin`` or more is
+    accepted with probability at most ``alpha``, at any sample size. On the frozen research rows it certified 20 of 21
+    TEST-C cells (the 21st is off under 1.2 too) with the same test accuracy as the do-no-harm screen, and deployed a
+    5-10 pp worse layer at n = 30 with probability 0.00 against the screen's 0.45 (research/stage0-20261203, S-1)."""
+    deltas = list(deltas)
+    m, se = paired_stats(deltas)
+    by: dict[Hashable, list[float]] = {}
+    for cluster, d in deltas:
+        by.setdefault(cluster, []).append(float(d))
+    units = [sum(v) / len(v) for v in by.values()]
+    caps = [1.0, 1.0, 1.0]
+    lams = [c / (1 - margin) for c in (0.25, 0.5, 0.75)]
+    for u in units:
+        u = max(-1.0, min(1.0, u))
+        caps = [k * (1 + lam * (u + margin)) for k, lam in zip(caps, lams)]
+        if sum(caps) / len(caps) >= 1 / alpha:
+            return True, m, se
+    return False, m, se
+
+
+SWITCHES = {"do_no_harm": do_no_harm, "non_inferiority": non_inferiority, "certified": certified}
 
 
 def task_switch(deltas: Iterable[tuple[Hashable, float]], rule: str = "do_no_harm", z: float | None = None,
                 margin: float = 0.02) -> tuple[bool, float, float]:
-    """Apply the named task switch with its default ``z`` unless one is given."""
+    """Apply the named task switch with its default ``z`` unless one is given. For ``certified``, ``margin`` is the
+    harm the test excludes (default 0.05 when the generic default 0.02 is passed) and ``z`` is unused."""
     if rule == "do_no_harm":
         return do_no_harm(deltas, 1.0 if z is None else z)
     if rule == "non_inferiority":
         return non_inferiority(deltas, 1.645 if z is None else z, margin)
+    if rule == "certified":
+        return certified(deltas, 0.05, 0.05 if margin == 0.02 else margin)
     raise ValueError(f"unknown task switch {rule!r}; use one of {sorted(SWITCHES)}")
 
 
@@ -135,6 +164,9 @@ def switch_power(true_gain: float, sd: float, n: int, rule: str = "do_no_harm", 
                  margin: float = 0.02) -> float:
     """Probability that the switch accepts the layer, under a normal approximation, when the true mean gain is
     ``true_gain`` and per-item differences have standard deviation ``sd`` over ``n`` independent items."""
+    if rule == "certified":
+        raise ValueError("switch_power has no closed form for the certified switch: by construction a layer worse by "
+                         "the margin or more is accepted with probability <= alpha (0.05) at any n")
     se = sd / math.sqrt(max(1, n))
     if se == 0:
         return float(task_switch([(0, true_gain)], rule, z, margin)[0])

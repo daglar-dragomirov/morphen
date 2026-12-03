@@ -364,7 +364,7 @@ class Morphen(dspy.Module):
                                  self.switch, self.z, self.margin)
         self.use_layer = use
         self.report = {"format": FIT_FORMAT, "n": n, "use_layer": use, "mean_gain": m, "se": se, "z": self.z,
-                       "switch": self.switch, "margin": self.margin if self.switch == "non_inferiority" else None,
+                       "switch": self.switch, "margin": self.margin if self.switch != "do_no_harm" else None,
                        "mode": self.mode,
                        "program_score": sum(r["scores"]["rigid"] for r in rows) / n if n else 0.0,
                        "morphen_score": sum(r["scores"][r["final_form"]] for r in rows) / n if n else 0.0,

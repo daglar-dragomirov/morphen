@@ -1,0 +1,10 @@
+bench       n    A12   v13f rigid_hi    v13f - A12 (pp, se)  gate | TEST-C post hoc v13f - 1.2
+gpqa      108   79.7   82.9     79.4        +3.16 ( 3.42) False | +7.20 [+2.05, +13.32]
+ifbench    93   96.3   96.3     92.2        +0.00 ( 0.00) False | +1.78 [+0.11, +3.67]
+toolhop   108   81.5   76.6     72.6        -4.87 ( 2.56) False | +1.03 [-1.01, +3.40]
+natplan   101  100.0   99.3     94.3        -0.67 ( 0.48) False | -0.67 [-3.33, +1.33]
+hover     108   91.4   91.4     67.5        +0.00 ( 0.78) False | +0.00 [-1.00, +1.00]
+bird      108   78.7   75.8     55.9        -2.87 ( 2.64) False | -0.33 [-1.67, +1.00]
+
+mean of the six benchmark gates on P+F: -0.87 pp; TEST-C post hoc, all 21 cells: +1.45 [+0.41, +2.52] (replay13.json: +1.45 [+0.40, +2.53], bootstrap 4,000)
+passing benchmarks (post hoc, not a method decision): none

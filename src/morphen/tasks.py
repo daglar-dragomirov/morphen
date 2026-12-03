@@ -505,11 +505,35 @@ def vote_merge(lists: Mapping[str, Sequence[Any]], order: Sequence[str] = ("asse
     return ranked[:cap] if cap is not None else ranked
 
 
-def doc_set(field_name: str | None = None, sep: str = r"[\n;]", cap: int | str | None = "max") -> Task:
+def monotone_merge(lists: Mapping[str, Sequence[Any]], base: str = "rigid", cap: int | None = None,
+                   order: Sequence[str] = ("assembled", "rigid", "liquid"),
+                   norm: Callable[[Any], Hashable] = text_key) -> list[Any]:
+    """Merge that never drops an item of the ``base`` form (the program): its items come first, the free slots up to
+    ``max(cap, len(base items))`` are filled in the vote order of ``vote_merge``. Under a recall metric the result can
+    never score below the program on any input."""
+    keep: list[Any] = []
+    keys: set[Hashable] = set()
+    for x in lists.get(base) or ():
+        k = norm(x)
+        if k and k not in keys:
+            keys.add(k)
+            keep.append(x)
+    ranked = vote_merge(lists, order=order, norm=norm)
+    budget = max(cap if cap is not None else len(ranked), len(keep))
+    return keep + [x for x in ranked if norm(x) not in keys][: max(0, budget - len(keep))]
+
+
+def doc_set(field_name: str | None = None, sep: str = r"[\n;]", cap: int | str | None = "max",
+            monotone: bool = True) -> Task:
     """Outputs that are sets of items scored by recall (retrieved documents, cited sources, tags): the forms' sets are
     merged by an element-wise vote instead of choosing one set. ``cap="max"`` (default) returns at most as many items as
     the longest form's set; ``cap="program"`` at most as many as the program returned on this input; an int fixes the
     cap (the research used 24, the HoVer program's passage budget); None keeps every voted item.
+
+    ``monotone=True`` (default since 1.3.1) keeps every item of the program and fills the remaining slots by the vote
+    (``monotone_merge``), so the layer cannot fall below the program on any input. In the frozen test rows it kept 96 %
+    (TEST-B) and 97 % (TEST-C) of the plain merge's gain over the program, with no item below the program out of more
+    than 2,400 (research/stage0-20261203, S-5). ``monotone=False`` is the plain vote merge of 1.1 / 1.2.
 
     In the research data (HoVer, three optimizers) the merge beat taking the reviewer's set by +5.7 to +6.0 pp on the
     development items, with 99 items won and 1 lost on the selection data."""
@@ -532,7 +556,7 @@ def doc_set(field_name: str | None = None, sep: str = r"[\n;]", cap: int | str |
             k = max(len(v) for v in lists.values())
         else:
             k = cap
-        merged = vote_merge(lists, cap=k)
+        merged = monotone_merge(lists, cap=k) if monotone and lists.get("rigid") else vote_merge(lists, cap=k)
         proto = getattr(preds.get("rigid") or next(iter(preds.values())), name, None)
         value = merged if isinstance(proto, (list, tuple)) else "\n".join(map(str, merged))
         return dspy.Prediction(**{name: value}, reasoning=f"element-wise vote over {sorted(lists)}")

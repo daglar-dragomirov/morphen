@@ -1,0 +1,261 @@
+{
+ "sets": {
+  "P+F (1.1 forms)": {
+   "cells": 3,
+   "n": 1350,
+   "prog": 68.88888888888887,
+   "merge": 83.4074074074074,
+   "mono": 82.66666666666667,
+   "kept": 0.9489795918367353,
+   "items_mono_below_prog": 0,
+   "items_mono_below_merge": 14,
+   "items_mono_above_merge": 4
+  },
+  "DEV (1.1 forms)": {
+   "cells": 3,
+   "n": 900,
+   "prog": 70.44444444444444,
+   "merge": 83.0,
+   "mono": 81.33333333333333,
+   "kept": 0.8672566371681413,
+   "items_mono_below_prog": 0,
+   "items_mono_below_merge": 17,
+   "items_mono_above_merge": 2
+  },
+  "TEST-B (1.1 forms)": {
+   "cells": 3,
+   "n": 450,
+   "prog": 73.55555555555556,
+   "merge": 86.0,
+   "mono": 85.55555555555556,
+   "kept": 0.9642857142857144,
+   "items_mono_below_prog": 0,
+   "items_mono_below_merge": 2,
+   "items_mono_above_merge": 0
+  },
+  "TEST-C (1.1 forms)": {
+   "cells": 3,
+   "n": 300,
+   "prog": 68.66666666666667,
+   "merge": 83.66666666666666,
+   "mono": 84.0,
+   "kept": 1.0222222222222228,
+   "items_mono_below_prog": 0,
+   "items_mono_below_merge": 0,
+   "items_mono_above_merge": 1
+  },
+  "TEST-C (1.2 forms, deployed)": {
+   "cells": 3,
+   "n": 300,
+   "prog": 68.66666666666667,
+   "merge": 89.0,
+   "mono": 88.33333333333333,
+   "kept": 0.9672131147540981,
+   "items_mono_below_prog": 0,
+   "items_mono_below_merge": 3,
+   "items_mono_above_merge": 1
+  },
+  "1.2 screen P+F (weighted)": {
+   "cells": 3,
+   "n": 108,
+   "prog": 71.42222222222222,
+   "merge": 91.37777777777777,
+   "mono": 90.34074074074073,
+   "kept": 0.9480326651818856,
+   "items_mono_below_prog": 0,
+   "items_mono_below_merge": 2,
+   "items_mono_above_merge": 0
+  },
+  "TEST-B intervals": {
+   "mono_minus_merge": {
+    "cells": 3,
+    "mean_pp": -0.44,
+    "ci95_pp": [
+     -1.11,
+     0.0
+    ]
+   },
+   "mono_minus_prog": {
+    "cells": 3,
+    "mean_pp": 12.0,
+    "ci95_pp": [
+     9.11,
+     15.11
+    ]
+   },
+   "merge_minus_prog": {
+    "cells": 3,
+    "mean_pp": 12.44,
+    "ci95_pp": [
+     9.56,
+     15.56
+    ]
+   }
+  },
+  "TEST-C 1.2 intervals": {
+   "mono_minus_merge": {
+    "cells": 3,
+    "mean_pp": -0.67,
+    "ci95_pp": [
+     -2.0,
+     0.67
+    ]
+   },
+   "mono_minus_prog": {
+    "cells": 3,
+    "mean_pp": 19.67,
+    "ci95_pp": [
+     15.33,
+     24.33
+    ]
+   },
+   "merge_minus_prog": {
+    "cells": 3,
+    "mean_pp": 20.33,
+    "ci95_pp": [
+     16.0,
+     25.0
+    ]
+   }
+  },
+  "TEST-B prog_x3": 78.88888888888889
+ },
+ "verdict": {
+  "kept_testb": 0.9642857142857144,
+  "kept_testc": 0.9672131147540981,
+  "adopt": true
+ },
+ "skip": {
+  "mono:0.3": {
+   "pf_skip_rate": 0.9540740740740741,
+   "pf_loss_pp": 3.111111111111111,
+   "certified": false
+  },
+  "mono:0.4": {
+   "pf_skip_rate": 0.8807407407407407,
+   "pf_loss_pp": 2.814814814814815,
+   "certified": false
+  },
+  "mono:0.5": {
+   "pf_skip_rate": 0.7311111111111112,
+   "pf_loss_pp": 2.074074074074074,
+   "certified": false
+  },
+  "mono:0.6": {
+   "pf_skip_rate": 0.5348148148148149,
+   "pf_loss_pp": 1.4074074074074074,
+   "certified": false
+  },
+  "mono:0.7": {
+   "pf_skip_rate": 0.36074074074074075,
+   "pf_loss_pp": 0.8148148148148148,
+   "certified": false
+  },
+  "mono:0.8": {
+   "pf_skip_rate": 0.23037037037037036,
+   "pf_loss_pp": 0.4444444444444444,
+   "certified": false
+  },
+  "mono:0.9": {
+   "pf_skip_rate": 0.13407407407407407,
+   "pf_loss_pp": 0.2222222222222222,
+   "certified": true
+  },
+  "mono:1.0": {
+   "pf_skip_rate": 0.08592592592592592,
+   "pf_loss_pp": 0.07407407407407407,
+   "certified": true
+  },
+  "mono:chosen": {
+   "tau": 0.9,
+   "TEST-B": {
+    "skip_rate": 0.11555555555555555,
+    "acc_diff": {
+     "cells": 3,
+     "mean_pp": -0.22,
+     "ci95_pp": [
+      -0.67,
+      0.0
+     ]
+    }
+   },
+   "TEST-C 1.2": {
+    "skip_rate": 0.13333333333333333,
+    "acc_diff": {
+     "cells": 3,
+     "mean_pp": -0.67,
+     "ci95_pp": [
+      -1.67,
+      0.0
+     ]
+    }
+   }
+  },
+  "merge:0.3": {
+   "pf_skip_rate": 0.9540740740740741,
+   "pf_loss_pp": 3.4074074074074074,
+   "certified": false
+  },
+  "merge:0.4": {
+   "pf_skip_rate": 0.8807407407407407,
+   "pf_loss_pp": 3.037037037037037,
+   "certified": false
+  },
+  "merge:0.5": {
+   "pf_skip_rate": 0.7311111111111112,
+   "pf_loss_pp": 2.2962962962962963,
+   "certified": false
+  },
+  "merge:0.6": {
+   "pf_skip_rate": 0.5348148148148149,
+   "pf_loss_pp": 1.4814814814814816,
+   "certified": false
+  },
+  "merge:0.7": {
+   "pf_skip_rate": 0.36074074074074075,
+   "pf_loss_pp": 0.8148148148148148,
+   "certified": false
+  },
+  "merge:0.8": {
+   "pf_skip_rate": 0.23037037037037036,
+   "pf_loss_pp": 0.4444444444444444,
+   "certified": false
+  },
+  "merge:0.9": {
+   "pf_skip_rate": 0.13407407407407407,
+   "pf_loss_pp": 0.2222222222222222,
+   "certified": true
+  },
+  "merge:1.0": {
+   "pf_skip_rate": 0.08592592592592592,
+   "pf_loss_pp": 0.07407407407407407,
+   "certified": true
+  },
+  "merge:chosen": {
+   "tau": 0.9,
+   "TEST-B": {
+    "skip_rate": 0.11555555555555555,
+    "acc_diff": {
+     "cells": 3,
+     "mean_pp": -0.22,
+     "ci95_pp": [
+      -0.67,
+      0.0
+     ]
+    }
+   },
+   "TEST-C 1.2": {
+    "skip_rate": 0.13333333333333333,
+    "acc_diff": {
+     "cells": 3,
+     "mean_pp": -0.67,
+     "ci95_pp": [
+      -1.67,
+      0.0
+     ]
+    }
+   }
+  }
+ },
+ "crossmodel": "not replayable: per-form title lists were not saved by /root/tribes-xm (items/*.json: scores only)"
+}

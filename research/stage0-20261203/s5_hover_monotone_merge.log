@@ -1,0 +1,20 @@
+data                           cells     n   prog  merge   mono merge-prog mono-prog   kept items mono<prog mono<merge
+P+F (1.1 forms)                    3  1350   68.9   83.4   82.7     +14.52    +13.78    95%               0    14/4   
+DEV (1.1 forms)                    3   900   70.4   83.0   81.3     +12.56    +10.89    87%               0    17/2   
+TEST-B (1.1 forms)                 3   450   73.6   86.0   85.6     +12.44    +12.00    96%               0     2/0   
+TEST-C (1.1 forms)                 3   300   68.7   83.7   84.0     +15.00    +15.33   102%               0     0/1   
+TEST-C (1.2 forms, deployed)       3   300   68.7   89.0   88.3     +20.33    +19.67    97%               0     3/1   
+1.2 screen P+F (weighted)          3   108   71.4   91.4   90.3     +19.96    +18.92    95%               0     2/0   
+
+Intervals (registered bootstraps): mono - merge, mono - program, merge - program
+  TEST-B     mono - merge -0.44 [-1.11, +0.00] | mono - prog +12.00 [+9.11, +15.11] | merge - prog +12.44 [+9.56, +15.56]
+  TEST-C 1.2 mono - merge -0.67 [-2.00, +0.67] | mono - prog +19.67 [+15.33, +24.33] | merge - prog +20.33 [+16.00, +25.00]
+  TEST-B reference: merge of three program samples 78.9 (monotone 85.6, merge 86.0)
+
+VERDICT (fixed rule): kept share TEST-B 96 %, TEST-C 97 % (>= 90 % on both: True) -> monotone merge BECOMES the default
+
+Soft-key agent skip (agent not run when Jaccard(program, reviewer titles) >= tau)
+  mono : tau chosen on P+F = 0.9 | TEST-B: agent skipped on 12 %, skip - full -0.22 [-0.67, +0.00] | TEST-C 1.2: agent skipped on 13 %, skip - full -0.67 [-1.67, +0.00]
+  merge: tau chosen on P+F = 0.9 | TEST-B: agent skipped on 12 %, skip - full -0.22 [-0.67, +0.00] | TEST-C 1.2: agent skipped on 13 %, skip - full -0.67 [-1.67, +0.00]
+  P+F skip rate / loss by tau (monotone): 0.3: 95%/+3.11pp; 0.4: 88%/+2.81pp; 0.5: 73%/+2.07pp; 0.6: 53%/+1.41pp; 0.7: 36%/+0.81pp; 0.8: 23%/+0.44pp; 0.9: 13%/+0.22pp*; 1.0: 9%/+0.07pp*   (* = certified <= 1 pp)
+  1.2 screen rows (weighted, descriptive) skip rate / loss by tau (monotone): 0.3: 94%/+4.58pp; 0.4: 85%/+4.58pp; 0.5: 74%/+4.03pp; 0.6: 57%/+2.13pp; 0.7: 35%/+1.04pp; 0.8: 23%/+1.04pp; 0.9: 16%/+0.52pp; 1.0: 14%/+0.52pp
