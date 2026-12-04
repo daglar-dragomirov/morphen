@@ -44,6 +44,8 @@
 
 ::: morphen.do_no_harm
 
+::: morphen.certified
+
 ::: morphen.non_inferiority
 
 ::: morphen.switch_power

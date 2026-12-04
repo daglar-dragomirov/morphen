@@ -73,7 +73,9 @@ When the output is a set of items scored by recall (retrieved documents, cited s
 throws away what the others found. `tasks.doc_set()` merges them: every item gets the number of forms that returned it,
 items are ordered by that count, and the first *k* are kept, where *k* is the size of the program's own output (its
 budget). On HoVer this beat taking the reviewer's set by about +6 pp on development data for each of GEPA, MIPROv2 and
-SIMBA.
+SIMBA. Since 1.3.1 the merge is **monotone** by default: every item the program returned is kept, and the vote only fills
+the free slots. On the frozen test rows it kept 96-97 % of the plain merge's gain, and no item fell below the program out
+of more than 2,400. `doc_set(monotone=False)` gives the 1.1 / 1.2 merge.
 
 ## Contested inputs: the verifier
 

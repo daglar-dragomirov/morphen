@@ -123,11 +123,12 @@ pip install morphen
 
     [:octicons-arrow-right-24: Answer keys and checkers](guides/keys-and-checkers.md)
 
--   :material-shield-check:{ .lg } **Never worse**
+-   :material-shield-check:{ .lg } **Guarded**
 
     ---
 
-    Once per task, a non-inferiority test on labeled data decides whether the layer is used at all.
+    Once per task, a test on labeled data decides whether the layer is used at all; `switch="certified"` gives a real
+    guarantee against a harmful layer.
 
     [:octicons-arrow-right-24: Choosing a mode](guides/modes.md)
 

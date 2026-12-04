@@ -32,6 +32,16 @@
     beats it by +6.4 pp [+4.3, +8.5]. On HoVer, ToolHop and BIRD the extra effort alone adds under two points. The
     exception is GPQA and IFBench, where the program at high effort alone does better than the layer.
 
+??? question "Is 1.2 the limit?"
+    For this design (forms of one program plus a label-free rule), nearly. On TEST-C it takes 78 % of the way from
+    the program (71.7 %) to the best of its own forms per item (90.0 %), and no label-free rule change tested since
+    recovers the rest on new data. 7.6 % of the items no form solves. See the [results](../results.md).
+
+??? question "Can it be worse than the program?"
+    On a task, only if `fit` turns the layer on wrongly. With the default switch and about 30 selection items that
+    happens for a truly 5-10 pp worse layer about 45 % of the time; `switch="certified"` (1.3.1) bounds it at 5 %. On set
+    outputs (HoVer) the 1.3.1 merge keeps every item of the program, so no input can lose a correct item.
+
 ??? question "Why was a test gain once lower than the development gain?"
     The 1.0 rule was designed after the development outputs were seen, so development overstated it (+9.5 against +7.1
     on the sealed test). TEST-C is higher than the 1.1 development table because 1.2 adds agents that think longer.

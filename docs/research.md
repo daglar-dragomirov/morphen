@@ -1,6 +1,7 @@
 # Research record
 
-How the 1.0 rule was found, frozen and tested, and how 1.1 and 1.2 were confirmed on fresh items. The files are in
+How the 1.0 rule was found, frozen and tested, how 1.1 and 1.2 were confirmed on fresh items,
+and what the replays after 1.2 changed. The files are in
 [`research/`](https://github.com/daglar-dragomirov/morphen/tree/main/research) on GitHub.
 
 | step | what happened |
@@ -15,6 +16,9 @@ How the 1.0 rule was found, frozen and tested, and how 1.1 and 1.2 were confirme
 | TEST-B (1.1) | 1,010 fresh items, 15 cells, pre-registered: **+4.7 pp** [+3.4, +6.1] over the programs, +2.2 pp over 1.0-lite; HoVer, HotpotQA and BIRD significant on their own |
 | 1.2 screens | candidate components screened on PARETO + FIT (stratified), each adopted only by a pre-fixed gate: the agents at a higher reasoning effort, and more steps plus one retry for tool agents; demonstrations for the agent not adopted |
 | TEST-C (1.2) | 1,323 fresh items, 21 cells, pre-registered: **+14.3 pp** [+11.9, +16.8] over the programs, +2.8 pp over 1.1, +6.4 pp over the program at the same reasoning effort; 6 of 7 benchmarks significant |
+| 1.3.1, free replays | seven replays of the saved rows, no model call: the monotone HoVer merge becomes the default (96-97 % of the merge's gain kept, no item below the program out of 2,400+); an optional certified switch (the same TEST-C accuracy as the default, never deploys a 5-10 pp worse layer); a reviewer gate to save cost and a "1.3" vote with the program at high effort were not adopted |
+| self-consistency control | the program at high effort, three samples and a vote, on the TEST-C items of AIME, NATURAL PLAN and GPQA ($1.26): the layer's gain exceeds it on NATURAL PLAN (+6.0 pp [+0.7, +11.3]); AIME +6.7 [−1.1, +15.6], not shown; GPQA −7.2 |
+| headroom | 1.2 takes 78 % of the span between the program and the best of its own forms per item on TEST-C (14.3 of 18.3 pp); no label-free re-fit of the rule recovers the rest out of sample; 7.6 % of the items no form solves |
 
 ## Reproduce the development table
 

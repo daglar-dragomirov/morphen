@@ -31,7 +31,9 @@ does better than the layer; there the extra thinking is what helps.
 When the output is a set scored by recall (retrieved documents, cited sources), `morphen.tasks.doc_set()` makes the
 layer merge rather than pick: an element-wise vote over the three forms' sets, capped at the program's own output size.
 On HoVer it beat merging three samples of the program by +7.1 pp (TEST-B); the whole layer gains +20.3 pp there on
-TEST-C.
+TEST-C. Since 1.3.1 the merge is **monotone** by default: every item the program returned is kept, and the vote only fills
+the free slots. On the frozen test rows it kept 96-97 % of the plain merge's gain, and no item fell below the program out
+of more than 2,400. `doc_set(monotone=False)` gives the 1.1 / 1.2 merge.
 
 ## Contested inputs: the verifier
 
@@ -71,7 +73,7 @@ tests were opened; "high" means `agent_lm` set to the task model at reasoning ef
 The vote needs two *independent* opinions: the program's own output comes from a separate call, not from the reviewer's
 draft. In `full` mode the agent runs only when the program and the reviewer disagree.
 
-## Never worse than the program
+## Guarding against harm
 
 `fit` compares MORPHEN with the program item by item on labeled selection data. Let *d* be the mean difference and
 *se* its standard error (clustered when items repeat). The layer is used only if
@@ -81,3 +83,9 @@ draft. In `full` mode the agent runs only when the program and the reviewer disa
 otherwise the wrapped object is the program alone. The burden of proof is on harm, not on benefit: the program scores
 optimistically on data the optimizer saw, so demanding a significant gain there would switch off the layer where it
 helps.
+
+This default is a screen, not a guarantee: on 30 selection items it still deploys a layer that is truly 5-10 pp worse
+about 45 % of the time. **`switch="certified"`** (optional, 1.3.1) is a betting test with a real guarantee: a layer worse
+than the program by 5 pp or more is accepted with probability at most 5 %, at any sample size. On the research rows it
+had the same test accuracy as the default and never deployed a 5-10 pp worse layer; its price is that a small or noisy
+task may stay off until enough selection data exists. `switch="non_inferiority"` and `switch_power` are also available.

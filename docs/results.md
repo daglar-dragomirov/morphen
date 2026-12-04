@@ -76,6 +76,10 @@ the gain is the layer, not just more thinking: on HoVer, ToolHop and BIRD that e
 points. The exception, reported as is: on GPQA-extended (+14.4) and IFBench (+4.1) the program at high effort alone
 beats 1.2, whose program form keeps the task model's effort; those two reward thinking more than extra forms. Against dollar-matched self-consistency at the same effort (three program samples and a vote), the layer's extra gain is **+6.0 pp [+0.7, +11.3] on NATURAL PLAN**; on AIME it is +6.7 [−1.1, +15.6] (not shown) and on GPQA −7.2 (research/stage1-20261204).
 
+## How far this design goes (TEST-C)
+
+On TEST-C the best of 1.2's own forms per item, picked with the label (an oracle), would reach **90.0 %**; 1.2 reaches **86.0 %** and the program **71.7 %** (mean of the 21 cells). So 1.2 takes **14.3 of the 18.3 pp** between the program and that oracle (78 %). The rest is not within reach of a better selection rule: re-fitting the rule on which forms agree gains nothing out of sample (−0.3 pp on the development rows), and the one label-free variant that looked better post hoc on TEST-C (a vote with the program at high effort, +1.45 pp, mostly GPQA) is not supported by the selection data, so it was not adopted. 7.6 % of the test items are solved by no form at all; those need better forms, not better selection. This is why 1.3.1 changes safety and cost, not accuracy ([`research/stage0-20261203`](https://github.com/daglar-dragomirov/morphen/tree/main/research/stage0-20261203)).
+
 ## Fresh test (TEST-B, MORPHEN 1.1)
 
 1,010 new items, used nowhere in development or in the sealed test. The 1.1 policy (per task: `lite` for BIRD,

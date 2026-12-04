@@ -243,6 +243,10 @@ of that gain is the agents thinking longer. BFCL and PUPA ran with the layer swi
 [Other task models](https://daglar-dragomirov.github.io/morphen/results/#other-task-models-claude-haiku-55-and-gpt-6-luna)
 and `research/results/crossmodel_dev.json`.
 
+### How far this design goes
+
+On TEST-C the best of 1.2's own forms per item, picked with the label (an oracle), would reach **90.0 %**; 1.2 reaches **86.0 %** and the program **71.7 %** (mean of the 21 cells). So 1.2 takes **14.3 of the 18.3 pp** between the program and that oracle (78 %). The rest is not within reach of a better selection rule: re-fitting the rule on which forms agree gains nothing out of sample (−0.3 pp on the development rows), and the one label-free variant that looked better post hoc on TEST-C (a vote with the program at high effort, +1.45 pp, mostly GPQA) is not supported by the selection data, so it was not adopted. 7.6 % of the test items are solved by no form at all; those need better forms, not better selection. This is why 1.3.1 changes safety and cost, not accuracy ([`research/stage0-20261203`](https://github.com/daglar-dragomirov/morphen/tree/main/research/stage0-20261203)).
+
 ### Every number
 
 **At a glance**
@@ -438,6 +442,10 @@ removed. Agreement between independent forms and cheap deterministic checks do t
 isolated environment.
 
 **What if it does not help my task?** Then `fit` says so (`use_layer = False`) and you get the program back, unchanged.
+
+**Is 1.2 the limit?** For this design (forms of one program plus a label-free rule), nearly: it takes 78 % of the way from the program to the best of its own forms per item, and no label-free rule change tested since recovers the rest on new data. See [How far this design goes](#how-far-this-design-goes).
+
+**Can it be worse than the program?** On a task, only if `fit` turns the layer on wrongly. With the default switch and about 30 selection items that happens for a truly 5-10 pp worse layer about 45 % of the time; `switch="certified"` bounds it at 5 %. On set outputs (HoVer) the 1.3.1 merge keeps every item of the program, so no input can lose a correct item.
 
 ## Citation
 
